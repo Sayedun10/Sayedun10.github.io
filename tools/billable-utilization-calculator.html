@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Billable Utilization Calculator for Agencies (Free) · Northpine Apps</title>
+<meta name="description" content="Free billable utilization calculator for agencies. Enter capacity and billable hours per person to see utilization, the gap to your target, and what it costs in revenue.">
+<link rel="canonical" href="https://sayedun10.github.io/tools/billable-utilization-calculator.html">
+<style>
+main{max-width:1000px;margin:0 auto;padding:56px 16px}
+.wrap{overflow-x:auto}
+table{width:100%;font-size:15px;margin:12px 0}
+th,td{text-align:left;padding:9px 8px;vertical-align:top}
+.panel{margin:20px 0}
+.panel p{margin:6px 0}
+
+.people{display:grid;gap:10px;margin:14px 0}
+.prow{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr)) 36px;gap:10px;align-items:end}
+.prow input{width:100%}
+.prow .x{padding:8px!important;height:44px}
+.settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:6px}
+.settings input{width:100%}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line-2);margin:28px 0 8px}
+.summary div{padding:16px 18px;border-right:1px solid var(--line)}
+.summary div:last-child{border-right:none}
+.summary .big{display:block;margin-top:6px}
+.summary small{display:block;color:var(--faint);font-size:13px;margin-top:4px}
+.bar{height:12px;margin:6px 0 2px;overflow:hidden}
+.bar span{display:block;height:100%}
+.ok{color:var(--pine)}.low{color:var(--warn)}.hi{color:var(--over)}
+td.n,th.n{text-align:right;white-space:nowrap}
+@media (max-width:720px){
+ .prow{grid-template-columns:1fr 1fr}.prow .nm{grid-column:1/-1}.prow .x{grid-column:2;justify-self:end;width:44px}
+ .settings{grid-template-columns:1fr 1fr}
+ .summary{grid-template-columns:1fr 1fr}.summary div:nth-child(2){border-right:none}.summary div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+@media print{.noprint{display:none!important}}
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&amp;family=Instrument+Sans:wght@400..700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site-header noprint"><div class="wrap-x">
+<a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 6 17h5l-6 9h22l-6-9h5z" fill="currentColor"/><rect x="14" y="26" width="4" height="4" fill="currentColor"/></svg></span>Northpine</a>
+<nav class="nav" aria-label="Main"><a href="/tools/">Tools</a><a href="/templates/">Templates</a><a href="/guides/">Guides</a><a href="/tally-time/pricing.html">Tally Time</a></nav>
+<details class="menu"><summary aria-label="Menu">Menu</summary><div class="menu-panel"><a href="/tools/">Tools</a><a href="/templates/">Templates</a><a href="/guides/">Guides</a><a href="/tally-time/pricing.html">Tally Time</a></div></details>
+<a class="btn btn-sm header-cta" href="/tally-time/setup.html#install">Install Tally Time</a>
+</div></header>
+<main>
+<section class="masthead"><div class="meta"><div>Free tool<span>T—05</span></div><div>Runs in<span>Your browser</span></div><div>Sign-up<span>None needed</span></div><div>Your data<span>Stays on your device</span></div></div>
+<h1>Billable utilization calculator for agencies</h1>
+<p>Enter each person's weekly capacity and the billable hours they logged. See utilization for each person and the team, how far you are from your target, and what the gap is worth in revenue.</p>
+</section>
+
+<section class="panel tool">
+<div class="settings">
+<div><label for="weeks">Period length (weeks)</label><input id="weeks" type="number" min="1" step="1" value="4" inputmode="decimal"></div>
+<div><label for="target">Target utilization (%)</label><input id="target" type="number" min="1" max="100" step="1" value="75" inputmode="decimal"></div>
+<div><label for="rate">Default hourly rate ($)</label><input id="rate" type="number" min="0" step="5" value="125" inputmode="decimal"></div>
+</div>
+<div class="people" id="people"></div>
+<div class="actions noprint">
+<button type="button" id="add">Add a person</button>
+<button type="button" class="ghost" id="example">Load an example</button>
+<button type="button" class="ghost" id="csv">Download CSV</button>
+<button type="button" class="link" id="clear">Clear all</button>
+</div>
+</section>
+
+<div class="summary" id="summary" aria-live="polite"></div>
+<div class="wrap"><table id="table"></table></div>
+<p class="small" style="font-size:14px">Utilization = billable hours ÷ (weekly capacity × weeks). Capacity should be the hours someone is available for client work, after holidays and time off. Your entries are saved in this browser only.</p>
+
+<section class="panel cta">
+<h2>Is the gap real, or just unlogged?</h2>
+<p>Low utilization is often work that happened but was never logged: quick ticket replies, calls, small fixes. <strong>Tally Time</strong> tracks time on HubSpot tickets automatically, so support work stops slipping through. It's <a href="/tally-time/setup.html#install">free to install during the beta</a>.</p>
+</section>
+
+<h2>What's a good billable utilization rate?</h2>
+<p>There's no single right number, but many agencies aim for roughly <strong>70% to 80%</strong> for people who mostly do client work, and much lower for leads and managers who spend time on sales, hiring and internal work. Pushing everyone toward 100% usually backfires, because nobody has time left for training, admin or the unexpected.</p>
+<div class="wrap"><table>
+<thead><tr><th>Role</th><th>Typical target</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Specialists and support staff</td><td>70% to 85%</td><td>Most of their week is client work.</td></tr>
+<tr><td>Account and project leads</td><td>50% to 70%</td><td>Client communication is split between billable and non-billable.</td></tr>
+<tr><td>Founders and directors</td><td>20% to 50%</td><td>Sales, hiring and running the business come first.</td></tr>
+</tbody></table></div>
+<p>These are common starting points, not an industry standard. Set targets from your own last three months, then adjust.</p>
+
+<h2>Three reasons utilization looks low</h2>
+<ul>
+<li><strong>Time isn't being logged.</strong> Short tasks under 15 minutes are the first to disappear. Over a month they add up to hours per person.</li>
+<li><strong>Capacity is set too high.</strong> Use available hours, not 40. Take out holidays, time off and fixed internal meetings.</li>
+<li><strong>Work is out of scope.</strong> Retainer clients asking for "small" extras that never get billed. A clear <a href="/templates/retainer-agreement-hours-clause.html">retainer clause</a> helps.</li>
+</ul>
+
+<h2>Related free tools</h2>
+<ul>
+<li><a href="/tools/retainer-hours-tracker.html">Retainer hours tracker</a>: hours used per client, with an 80% warning.</li>
+<li><a href="/tools/hubspot-ticket-time-report.html">HubSpot ticket time report</a>: hours by company and month from a ticket export.</li>
+<li><a href="/guides/bill-clients-for-support-hours-hubspot.html">How to bill clients for support hours from HubSpot</a>.</li>
+</ul>
+
+</main>
+<footer class="site-footer noprint"><div class="wrap-x">
+<div><a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 6 17h5l-6 9h22l-6-9h5z" fill="currentColor"/><rect x="14" y="26" width="4" height="4" fill="currentColor"/></svg></span>Northpine</a><p>Small, focused apps and free tools for HubSpot service teams and agencies.</p></div>
+<div><h4>Free tools</h4><ul>
+<li><a href="/tools/retainer-hours-tracker.html">Retainer hours tracker</a></li>
+<li><a href="/tools/hubspot-ticket-time-report.html">Ticket time report</a></li>
+<li><a href="/tools/support-sla-calculator.html">SLA calculator</a></li>
+<li><a href="/tools/hubspot-service-hub-cost-calculator.html">Service Hub cost calculator</a></li></ul></div>
+<div><h4>Resources</h4><ul>
+<li><a href="/templates/">Templates</a></li>
+<li><a href="/guides/track-retainer-hours.html">Track retainer hours</a></li>
+<li><a href="/guides/track-time-on-hubspot-tickets.html">Time on HubSpot tickets</a></li>
+<li><a href="/tally-time/setup.html">Tally Time setup</a></li></ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="/tally-time/pricing.html">Pricing</a></li>
+<li><a href="mailto:vicedexinfo@gmail.com">Contact</a></li>
+<li><a href="/privacy.html">Privacy</a></li>
+<li><a href="/terms.html">Terms</a></li></ul></div>
+</div><span class="footer-word" aria-hidden="true">Northpine</span><div class="footer-base"><span>© 2026 Northpine Apps · New Jersey, USA</span><span>Not affiliated with or endorsed by HubSpot.</span></div></footer>
+<script>
+(function(){
+var KEY='np-utilization-v1',$=function(i){return document.getElementById(i)};
+var state={weeks:4,target:75,rate:125,people:[]};
+try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.people))state=s}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function num(v){var n=parseFloat(v);return isFinite(n)?n:0}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function h(n){return (Math.round(n*10)/10).toLocaleString('en-US')}
+function drawPeople(){
+  var el=$('people');el.innerHTML='';
+  state.people.forEach(function(p,i){
+    var r=document.createElement('div');r.className='prow';
+    r.innerHTML='<div class="nm"><label for="n'+i+'">Name</label><input id="n'+i+'" data-k="name" value="'+esc(p.name)+'" placeholder="Person '+(i+1)+'"></div>'+
+    '<div><label for="c'+i+'">Capacity h/week</label><input id="c'+i+'" data-k="cap" type="number" min="0" step="0.5" inputmode="decimal" value="'+esc(p.cap)+'"></div>'+
+    '<div><label for="b'+i+'">Billable h (period)</label><input id="b'+i+'" data-k="bill" type="number" min="0" step="0.25" inputmode="decimal" value="'+esc(p.bill)+'"></div>'+
+    '<div><label for="r'+i+'">Rate $/h</label><input id="r'+i+'" data-k="rate" type="number" min="0" step="5" inputmode="decimal" value="'+esc(p.rate)+'" placeholder="'+esc(state.rate)+'"></div>'+
+    '<button type="button" class="ghost x" aria-label="Remove '+esc(p.name||'person')+'" data-del="'+i+'">×</button>';
+    r.addEventListener('input',function(e){var k=e.target.getAttribute('data-k');if(k){state.people[i][k]=e.target.value;save();calc()}});
+    r.querySelector('[data-del]').addEventListener('click',function(){state.people.splice(i,1);save();drawPeople();calc()});
+    el.appendChild(r);
+  });
+}
+function rows(){
+  var w=Math.max(1,num(state.weeks)),t=num(state.target)/100;
+  return state.people.map(function(p,i){
+    var cap=num(p.cap)*w,bill=num(p.bill),rate=p.rate===''||p.rate==null?num(state.rate):num(p.rate);
+    var u=cap>0?bill/cap:0,gap=Math.max(0,cap*t-bill);
+    return {name:p.name||('Person '+(i+1)),cap:cap,bill:bill,rate:rate,u:u,gap:gap,lost:gap*rate,rev:bill*rate};
+  });
+}
+function cls(u,t){return u>1?'hi':(u>=t?'ok':'low')}
+function calc(){
+  var R=rows(),t=num(state.target)/100,cap=0,bill=0,lost=0,rev=0;
+  R.forEach(function(r){cap+=r.cap;bill+=r.bill;lost+=r.lost;rev+=r.rev});
+  var u=cap>0?bill/cap:0;
+  $('summary').innerHTML=R.length?
+   '<div><span class="label">Team utilization</span><span class="big '+cls(u,t)+'">'+Math.round(u*100)+'%</span><small>Target '+Math.round(t*100)+'%</small></div>'+
+   '<div><span class="label">Billable hours</span><span class="big">'+h(bill)+'</span><small>of '+h(cap)+' h capacity</small></div>'+
+   '<div><span class="label">Billable revenue</span><span class="big">'+money(rev)+'</span><small>at each person\'s rate</small></div>'+
+   '<div><span class="label">Gap to target</span><span class="big">'+money(lost)+'</span><small>'+h(R.reduce(function(a,r){return a+r.gap},0))+' h below target</small></div>'
+   :'<div style="grid-column:1/-1"><span class="label">No one added yet</span><small>Add a person, or load the example.</small></div>';
+  var html='<thead><tr><th>Person</th><th class="n">Capacity</th><th class="n">Billable</th><th>Utilization</th><th class="n">Gap to target</th><th class="n">Gap value</th></tr></thead><tbody>';
+  R.forEach(function(r){
+    var c=cls(r.u,t),pct=Math.round(r.u*100);
+    html+='<tr class="'+(c==='hi'?'over':c==='low'?'warn':'')+'"><td>'+esc(r.name)+'</td><td class="n">'+h(r.cap)+' h</td><td class="n">'+h(r.bill)+' h</td><td style="min-width:140px"><span class="'+c+'" style="font-family:var(--mono)">'+pct+'%</span><div class="bar"><span style="width:'+Math.min(100,pct)+'%"></span></div></td><td class="n">'+(r.gap>0?h(r.gap)+' h':'None')+'</td><td class="n">'+(r.lost>0?money(r.lost):'None')+'</td></tr>';
+  });
+  $('table').innerHTML=R.length?html+'</tbody>':'';
+}
+function syncSettings(){['weeks','target','rate'].forEach(function(k){$(k).value=state[k]})}
+['weeks','target','rate'].forEach(function(k){$(k).addEventListener('input',function(e){state[k]=e.target.value;save();drawPeople();calc()})});
+$('add').addEventListener('click',function(){state.people.push({name:'',cap:32,bill:'',rate:''});save();drawPeople();calc();var n=document.querySelectorAll('#people input[data-k=name]');if(n.length)n[n.length-1].focus()});
+$('example').addEventListener('click',function(){state={weeks:4,target:75,rate:125,people:[{name:'Example: Maya (support)',cap:34,bill:108,rate:''},{name:'Example: Jordan (developer)',cap:32,bill:71,rate:150},{name:'Example: Priya (account lead)',cap:30,bill:66,rate:''}]};save();syncSettings();drawPeople();calc()});
+$('clear').addEventListener('click',function(){if(!state.people.length||confirm('Remove everyone from the calculator?')){state.people=[];save();drawPeople();calc()}});
+$('csv').addEventListener('click',function(){
+  var safe=function(v){v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+  var lines=[['Person','Capacity hours','Billable hours','Utilization %','Gap hours','Gap value $'].map(safe).join(',')];
+  rows().forEach(function(r){lines.push([r.name,h(r.cap),h(r.bill),Math.round(r.u*100),h(r.gap),Math.round(r.lost)].map(safe).join(','))});
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));a.download='utilization.csv';document.body.appendChild(a);a.click();a.remove();
+});
+syncSettings();drawPeople();calc();
+})();
+</script>
+</body>
+</html>

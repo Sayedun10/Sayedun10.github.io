@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Bill Clients for Support Hours from HubSpot · Northpine Apps</title>
+<meta name="description" content="Step by step: record time on HubSpot tickets, tie every ticket to a client, total hours by company at month end, and send an invoice clients won&#39;t question.">
+<link rel="canonical" href="https://sayedun10.github.io/guides/bill-clients-for-support-hours-hubspot.html">
+<style>
+main{max-width:760px;margin:0 auto;padding:56px 16px}
+.wrap{overflow-x:auto}
+table{width:100%;font-size:15px;margin:12px 0}
+th,td{text-align:left;padding:9px 8px;vertical-align:top}
+.panel{margin:20px 0}
+.panel p{margin:6px 0}
+
+.steps-note{font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.invoice{border:1px solid var(--line-2);background:var(--card);padding:18px 20px;font:400 14px/1.7 var(--mono);color:var(--ink);overflow-x:auto;white-space:pre;margin:16px 0}
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&amp;family=Instrument+Sans:wght@400..700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site-header noprint"><div class="wrap-x">
+<a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 6 17h5l-6 9h22l-6-9h5z" fill="currentColor"/><rect x="14" y="26" width="4" height="4" fill="currentColor"/></svg></span>Northpine</a>
+<nav class="nav" aria-label="Main"><a href="/tools/">Tools</a><a href="/templates/">Templates</a><a href="/guides/">Guides</a><a href="/tally-time/pricing.html">Tally Time</a></nav>
+<details class="menu"><summary aria-label="Menu">Menu</summary><div class="menu-panel"><a href="/tools/">Tools</a><a href="/templates/">Templates</a><a href="/guides/">Guides</a><a href="/tally-time/pricing.html">Tally Time</a></div></details>
+<a class="btn btn-sm header-cta" href="/tally-time/setup.html#install">Install Tally Time</a>
+</div></header>
+<main>
+<section class="masthead"><div class="meta"><div>Guide<span>G—03</span></div><div>For<span>Agencies on HubSpot</span></div><div>Format<span>Step by step</span></div><div>Updated<span>November 2026</span></div></div>
+<h1>How to bill clients for support hours from HubSpot</h1>
+<p>If your agency handles client support in HubSpot tickets, the hours are already there in spirit. This guide shows how to capture them, tie them to the right client, and turn them into an invoice the client won't question.</p>
+</section>
+
+<div class="panel">
+<p><strong>The short version:</strong> record time on every ticket, make sure every ticket is associated with a company, export once a month, total the hours by company, and send the invoice with a list of the work.</p>
+</div>
+
+<h2>Pick how you bill</h2>
+<p>Decide this first, because it changes what you need to track.</p>
+<div class="wrap"><table>
+<thead><tr><th>Model</th><th>How it works</th><th>What you need from HubSpot</th></tr></thead>
+<tbody>
+<tr><td>Hourly, billed monthly</td><td>Every support hour is billed at an agreed rate.</td><td>Hours per company per month.</td></tr>
+<tr><td>Retainer with overage</td><td>A fixed monthly fee covers a set number of hours. Extra hours are billed at a rate.</td><td>Hours per company per month, compared with the retainer.</td></tr>
+<tr><td>Prepaid hours bank</td><td>The client buys a block of hours and you draw it down.</td><td>A running total of hours used since the block started.</td></tr>
+<tr><td>Per ticket</td><td>A flat price per ticket or request.</td><td>Ticket counts per company. Time still helps you check the price is right.</td></tr>
+</tbody></table></div>
+<p>Write the model, the rate, the rounding rule and what counts as support into the agreement. Our <a href="/templates/retainer-agreement-hours-clause.html">retainer clause template</a> covers all four.</p>
+
+<h2>Record time on every ticket</h2>
+<p>HubSpot doesn't track working time on tickets out of the box. "Time to close" measures how long a ticket stayed open, which isn't billable time. You have two options:</p>
+<h3>Option A: a manual time property</h3>
+<ol>
+<li>Click the <strong>settings</strong> icon in the top bar, then go to <strong>Data Management &gt; Properties</strong>.</li>
+<li>Choose <strong>Ticket properties</strong> and click <strong>Create property</strong>.</li>
+<li>Name it "Time spent (hours)", set the field type to <strong>Number</strong>, and save.</li>
+<li>Ask the team to fill it in before closing each ticket, in quarter hours (0.25 = 15 minutes).</li>
+</ol>
+<p>It's free, but it relies on memory. Most people fill it in at the end of the day and round down.</p>
+<h3>Option B: track it automatically</h3>
+<p><a href="/tally-time/setup.html">Tally Time</a>, made by us, tracks time while your team works a ticket, asks them to confirm each session in one click, and writes the total to a ticket property. It also shows each client's retainer hours on the company record. It's <a href="/tally-time/setup.html#install">free to install during the beta</a>.</p>
+
+<h2>Make sure every ticket has a company</h2>
+<p>Hours you can't tie to a client can't be billed. Check this before month end, not after.</p>
+<ol>
+<li>Go to <strong>CRM &gt; Tickets</strong> and switch to the table view.</li>
+<li>Click <strong>Edit columns</strong> and add the <strong>Associated Company</strong> column.</li>
+<li>Filter for tickets created this month and sort by company. Any blank rows are tickets you can't bill yet.</li>
+<li>Open each one and associate the right company from the right sidebar.</li>
+</ol>
+<p>To stop it happening, make sure contacts are associated with their company. Tickets created from a contact's email then pick up the company more reliably. Menu names change from time to time, so if a step looks different, search HubSpot's help for "associate records".</p>
+<p>If some support isn't billable (warranty fixes, your own mistakes), add a ticket property called "Billable?" with Yes and No options, and filter on it at month end.</p>
+
+<h2>Total the hours at month end</h2>
+<ol>
+<li>In the ticket table view, filter to last month and Billable = Yes.</li>
+<li>Make sure the columns include the time property, Associated Company, Create date and Ticket owner.</li>
+<li>Click <strong>Export</strong>, choose <strong>CSV</strong>, and download the file from the email HubSpot sends.</li>
+<li>Drop the file into our <a href="/tools/hubspot-ticket-time-report.html">free ticket time report</a> and choose <strong>By company and month</strong>. You get hours per client, ready to bill, and you can print it or download it.</li>
+</ol>
+
+<h2>Turn hours into an invoice</h2>
+<p>Use the same layout every month. Clients question invoices they can't read, not invoices that are high.</p>
+<div class="invoice">Acme Co · Support, November 2026
+
+Retainer (20 h included)                 $2,500.00
+Hours used: 23.5 h
+Overage: 3.5 h × $150                      $525.00
+                                         ---------
+Total                                    $3,025.00
+
+Work summary attached: 14 tickets, listed by date.</div>
+<ul>
+<li><strong>Attach the work list.</strong> Date, ticket subject and hours. The ticket time report's CSV gives you this.</li>
+<li><strong>Apply your rounding rule once,</strong> at the ticket level, and say what it is.</li>
+<li><strong>Show the retainer and the overage separately,</strong> so the client can see the base is unchanged.</li>
+<li><strong>Send the summary before the invoice.</strong> A short email with the hours and the work avoids surprises. Copy our <a href="/templates/client-hours-report-email.html">client hours report email</a>.</li>
+</ul>
+<p>If you create invoices in HubSpot, add the support hours as a line item on the company's invoice. If you use separate accounting software, the CSV is all it needs.</p>
+
+<h2>Mistakes that cost agencies money</h2>
+<ul>
+<li><strong>Logging at month end.</strong> Hours rebuilt from memory come out low. Log the same day, or automate it.</li>
+<li><strong>Skipping the 80% warning.</strong> A client who hears about overage only on the invoice is more likely to dispute it. Warn them at 80% with the <a href="/templates/client-hours-report-email.html">heads-up email</a>.</li>
+<li><strong>Not counting small requests.</strong> Five-minute replies add up. If they're in scope, they're billable.</li>
+<li><strong>Unassociated tickets.</strong> Check associations weekly, not on the last day of the month.</li>
+</ul>
+
+<section class="panel cta">
+<h2>Stop rebuilding hours at month end</h2>
+<p><strong>Tally Time</strong> records working time on every HubSpot ticket and keeps a running retainer total on each company, so billing is a matter of reading the number. <a href="/tally-time/setup.html#install">Install it free during the beta</a>.</p>
+</section>
+
+<h2>Common questions</h2>
+<h3>Can HubSpot track billable hours on tickets by itself?</h3>
+<p>Not out of the box. You can add a number property for time spent, or use an app such as Tally Time that tracks it automatically.</p>
+<h3>Should I bill in quarter hours or six-minute increments?</h3>
+<p>Quarter hours (15 minutes) are the most common for agency support. Pick one, write it into the agreement, and apply it the same way every month.</p>
+<h3>How do I check my team's billable utilization?</h3>
+<p>Use the free <a href="/tools/billable-utilization-calculator.html">billable utilization calculator</a>. Enter each person's capacity and billable hours to see the gap to your target.</p>
+
+</main>
+<footer class="site-footer noprint"><div class="wrap-x">
+<div><a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 6 17h5l-6 9h22l-6-9h5z" fill="currentColor"/><rect x="14" y="26" width="4" height="4" fill="currentColor"/></svg></span>Northpine</a><p>Small, focused apps and free tools for HubSpot service teams and agencies.</p></div>
+<div><h4>Free tools</h4><ul>
+<li><a href="/tools/retainer-hours-tracker.html">Retainer hours tracker</a></li>
+<li><a href="/tools/hubspot-ticket-time-report.html">Ticket time report</a></li>
+<li><a href="/tools/support-sla-calculator.html">SLA calculator</a></li>
+<li><a href="/tools/hubspot-service-hub-cost-calculator.html">Service Hub cost calculator</a></li></ul></div>
+<div><h4>Resources</h4><ul>
+<li><a href="/templates/">Templates</a></li>
+<li><a href="/guides/track-retainer-hours.html">Track retainer hours</a></li>
+<li><a href="/guides/track-time-on-hubspot-tickets.html">Time on HubSpot tickets</a></li>
+<li><a href="/tally-time/setup.html">Tally Time setup</a></li></ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="/tally-time/pricing.html">Pricing</a></li>
+<li><a href="mailto:vicedexinfo@gmail.com">Contact</a></li>
+<li><a href="/privacy.html">Privacy</a></li>
+<li><a href="/terms.html">Terms</a></li></ul></div>
+</div><span class="footer-word" aria-hidden="true">Northpine</span><div class="footer-base"><span>© 2026 Northpine Apps · New Jersey, USA</span><span>Not affiliated with or endorsed by HubSpot.</span></div></footer>
+
+</body>
+</html>
