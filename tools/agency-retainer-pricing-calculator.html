@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agency Retainer Pricing Calculator (Free) · Northpine Apps</title>
+<meta name="description" content="Free retainer pricing calculator for agencies: turn your cost per hour and target margin into three monthly retainer tiers, an overage rate, and a margin check by usage.">
+<link rel="canonical" href="https://sayedun10.github.io/tools/agency-retainer-pricing-calculator.html">
+<style>
+main{max-width:1000px;margin:0 auto;padding:56px 16px}
+.wrap{overflow-x:auto}
+table{width:100%;font-size:15px;margin:12px 0}
+th,td{text-align:left;padding:9px 8px;vertical-align:top}
+.panel{margin:20px 0}
+.panel p{margin:6px 0}
+
+.settings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.settings input{width:100%}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.tierin{border:1px solid var(--line);padding:14px;border-radius:var(--r)}
+.tierin input{width:100%;margin-bottom:10px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:28px 0 10px}
+.cards .tier p{margin:4px 0;font-size:15px}
+.cards .tier .big{margin:4px 0 2px}
+.note{font-size:14px;color:var(--faint)}
+td.n,th.n{text-align:right;white-space:nowrap}
+.lowm{color:var(--over)}
+@media (max-width:760px){.settings{grid-template-columns:1fr 1fr}.tiers,.cards{grid-template-columns:1fr}}
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&amp;family=Instrument+Sans:wght@400..700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site-header noprint"><div class="wrap-x">
+<a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 6 17h5l-6 9h22l-6-9h5z" fill="currentColor"/><rect x="14" y="26" width="4" height="4" fill="currentColor"/></svg></span>Northpine</a>
+<nav class="nav" aria-label="Main"><a href="/tools/">Tools</a><a href="/templates/">Templates</a><a href="/guides/">Guides</a><a href="/tally-time/pricing.html">Tally Time</a></nav>
+<details class="menu"><summary aria-label="Menu">Menu</summary><div class="menu-panel"><a href="/tools/">Tools</a><a href="/templates/">Templates</a><a href="/guides/">Guides</a><a href="/tally-time/pricing.html">Tally Time</a></div></details>
+<a class="btn btn-sm header-cta" href="/tally-time/setup.html#install">Install Tally Time</a>
+</div></header>
+<main>
+<section class="masthead"><div class="meta"><div>Free tool<span>T—06</span></div><div>Runs in<span>Your browser</span></div><div>Sign-up<span>None needed</span></div><div>Your data<span>Stays on your device</span></div></div>
+<h1>Agency retainer pricing calculator</h1>
+<p>Turn your real cost per hour and the margin you want into monthly retainer prices for three tiers, with an overage rate and a check on what happens to your margin when clients use more or fewer hours.</p>
+</section>
+
+<section class="panel tool">
+<div class="settings">
+<div><label for="cost">Your cost per hour ($)</label><input id="cost" type="number" min="0" step="1" value="55" inputmode="decimal"></div>
+<div><label for="margin">Target margin (%)</label><input id="margin" type="number" min="0" max="90" step="1" value="50" inputmode="decimal"></div>
+<div><label for="over">Overage premium (%)</label><input id="over" type="number" min="0" step="5" value="15" inputmode="decimal"></div>
+<div><label for="round">Round prices to ($)</label><select id="round"><option value="1">$1</option><option value="10">$10</option><option value="50" selected>$50</option><option value="100">$100</option></select></div>
+</div>
+<div class="tiers">
+<div class="tierin"><label for="n0">Tier 1 name</label><input id="n0" value="Essentials"><label for="h0">Hours per month</label><input id="h0" type="number" min="1" step="1" value="10" inputmode="decimal"><label for="d0">Volume discount (%)</label><input id="d0" type="number" min="0" max="50" step="1" value="0" inputmode="decimal"></div>
+<div class="tierin"><label for="n1">Tier 2 name</label><input id="n1" value="Growth"><label for="h1">Hours per month</label><input id="h1" type="number" min="1" step="1" value="20" inputmode="decimal"><label for="d1">Volume discount (%)</label><input id="d1" type="number" min="0" max="50" step="1" value="5" inputmode="decimal"></div>
+<div class="tierin"><label for="n2">Tier 3 name</label><input id="n2" value="Scale"><label for="h2">Hours per month</label><input id="h2" type="number" min="1" step="1" value="40" inputmode="decimal"><label for="d2">Volume discount (%)</label><input id="d2" type="number" min="0" max="50" step="1" value="10" inputmode="decimal"></div>
+</div>
+<p class="note" style="margin-top:12px">Cost per hour is what an hour of delivery really costs you: salaries or contractor pay plus a share of tools, rent and admin, divided by the hours your team actually bills. Not sure? The <a href="/tools/billable-utilization-calculator.html">billable utilization calculator</a> helps.</p>
+</section>
+
+<div class="cards" id="cards" aria-live="polite"></div>
+<h2>What if clients use more or fewer hours?</h2>
+<p>Retainer margin moves with usage. Unused hours raise your margin for the month; hours worked past the limit without billing overage eat into it fast.</p>
+<div class="wrap"><table id="usage"></table></div>
+<p class="note">Margin = (price − hours worked × cost per hour) ÷ price. Hours past the retainer are counted as unbilled work in this table, which is what happens when nobody tracks them.</p>
+
+<section class="panel cta">
+<h2>A retainer is only as profitable as its time tracking</h2>
+<p>The last column above is where most agencies lose money: small requests that push a client past their hours without anyone noticing. <strong>Tally Time</strong> tracks time on HubSpot tickets automatically, shows "38 of 50 hours used" on each company, and warns you at 80%. It's <a href="/tally-time/setup.html#install">free to install during the beta</a>.</p>
+</section>
+
+<h2>How to set retainer prices</h2>
+<ol>
+<li><strong>Start from cost, not competitors.</strong> Work out what an hour of delivery costs you, including the time nobody bills for. Pricing from what others charge is how agencies end up busy and broke.</li>
+<li><strong>Pick a margin you can live with.</strong> Many agencies aim for 40% to 60% gross margin on retainer work. Below about 30% there's little room for scope creep or slow months.</li>
+<li><strong>Use tiers to anchor the choice.</strong> Three tiers let clients compare. A small volume discount on bigger tiers rewards commitment without wrecking margin.</li>
+<li><strong>Price overage higher than the retainer rate.</strong> A premium of 10% to 25% encourages clients to pick the right tier and pays for the disruption of unplanned work.</li>
+<li><strong>Write the rules down.</strong> What's included, how time is tracked, rollover and overage. Copy our <a href="/templates/retainer-agreement-hours-clause.html">retainer agreement clause</a>.</li>
+</ol>
+<p>These are common starting points, not industry standards. Check your numbers against your own last few months of tracked hours.</p>
+
+<h2>Related free tools</h2>
+<ul>
+<li><a href="/tools/retainer-hours-tracker.html">Retainer hours tracker</a>: hours used per client, with an 80% warning.</li>
+<li><a href="/tools/billable-utilization-calculator.html">Billable utilization calculator</a>: how much of your team's time is billable.</li>
+<li><a href="/guides/bill-clients-for-support-hours-hubspot.html">How to bill clients for support hours from HubSpot</a>.</li>
+</ul>
+
+</main>
+<footer class="site-footer noprint"><div class="wrap-x">
+<div><a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 6 17h5l-6 9h22l-6-9h5z" fill="currentColor"/><rect x="14" y="26" width="4" height="4" fill="currentColor"/></svg></span>Northpine</a><p>Small, focused apps and free tools for HubSpot service teams and agencies.</p></div>
+<div><h4>Free tools</h4><ul>
+<li><a href="/tools/retainer-hours-tracker.html">Retainer hours tracker</a></li>
+<li><a href="/tools/hubspot-ticket-time-report.html">Ticket time report</a></li>
+<li><a href="/tools/support-sla-calculator.html">SLA calculator</a></li>
+<li><a href="/tools/hubspot-service-hub-cost-calculator.html">Service Hub cost calculator</a></li></ul></div>
+<div><h4>Resources</h4><ul>
+<li><a href="/templates/">Templates</a></li>
+<li><a href="/guides/track-retainer-hours.html">Track retainer hours</a></li>
+<li><a href="/guides/track-time-on-hubspot-tickets.html">Time on HubSpot tickets</a></li>
+<li><a href="/tally-time/setup.html">Tally Time setup</a></li></ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="/tally-time/pricing.html">Pricing</a></li>
+<li><a href="mailto:vicedexinfo@gmail.com">Contact</a></li>
+<li><a href="/privacy.html">Privacy</a></li>
+<li><a href="/terms.html">Terms</a></li></ul></div>
+</div><span class="footer-word" aria-hidden="true">Northpine</span><div class="footer-base"><span>© 2026 Northpine Apps · New Jersey, USA</span><span>Not affiliated with or endorsed by HubSpot.</span></div></footer>
+<script>
+(function(){
+var KEY='np-retainer-pricing-v1',$=function(i){return document.getElementById(i)};
+var ids=['cost','margin','over','round','n0','h0','d0','n1','h1','d1','n2','h2','d2'];
+try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)ids.forEach(function(k){if(s[k]!=null)$(k).value=s[k]})}catch(e){}
+function num(k){var n=parseFloat($(k).value);return isFinite(n)?n:0}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function pct(n){return Math.round(n*100)+'%'}
+function calc(){
+  var st={};ids.forEach(function(k){st[k]=$(k).value});try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+  var cost=num('cost'),m=Math.min(num('margin'),90)/100,ov=num('over')/100,r=parseFloat($('round').value)||1;
+  var base=m<1?cost/(1-m):0,cards='',rows='';
+  for(var i=0;i<3;i++){
+    var name=$('n'+i).value||('Tier '+(i+1)),h=num('h'+i),d=Math.min(num('d'+i),50)/100;
+    var price=Math.max(r,Math.round(h*base*(1-d)/r)*r),eff=h>0?price/h:0,realM=price>0?(price-h*cost)/price:0,over=eff*(1+ov),be=cost>0?price/cost:0;
+    cards+='<div class="tier'+(i===1?' pick':'')+'"><h3>'+esc(name)+'</h3><span class="label">Monthly price</span><div class="big">'+money(price)+'</div><p>'+h+' hours · '+money(eff)+' per hour</p><p>Margin at full use: <strong class="'+(realM<0.3?'lowm':'')+'">'+pct(realM)+'</strong></p><p>Overage rate: <strong>'+money(over)+'/h</strong></p><p>Break-even: '+Math.floor(be*10)/10+' hours of work</p></div>';
+    var cells='';[0.6,0.8,1,1.2,1.5].forEach(function(u){var mm=price>0?(price-h*u*cost)/price:0;cells+='<td class="n'+(mm<0.3?' lowm':'')+'">'+pct(mm)+'</td>'});
+    rows+='<tr><td>'+esc(name)+' ('+money(price)+')</td>'+cells+'</tr>';
+  }
+  $('cards').innerHTML=cards;
+  $('usage').innerHTML='<thead><tr><th>Tier</th><th class="n">60% used</th><th class="n">80% used</th><th class="n">100% used</th><th class="n">120%, unbilled</th><th class="n">150%, unbilled</th></tr></thead><tbody>'+rows+'</tbody>';
+}
+ids.forEach(function(k){$(k).addEventListener('input',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
