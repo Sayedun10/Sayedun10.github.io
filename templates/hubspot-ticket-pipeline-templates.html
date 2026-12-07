@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HubSpot Ticket Pipeline Templates (Support, Onboarding, Agency) · Northpine Apps</title>
+<meta name="description" content="Free HubSpot ticket pipeline templates for customer support, onboarding and agency client requests: stages, when tickets move, the properties to add, and setup steps.">
+<link rel="canonical" href="https://sayedun10.github.io/templates/hubspot-ticket-pipeline-templates.html">
+<style>
+main{max-width:760px;margin:0 auto;padding:56px 16px}
+.tpl{padding:16px!important;margin:16px 0}
+.tpl pre{white-space:pre-wrap;word-wrap:break-word;font:14.5px/1.65 var(--mono);color:var(--ink);margin:0}
+.copy{margin-bottom:12px}
+.panel{margin:24px 0}.panel p{margin:6px 0}
+.small{font-size:14px}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&amp;family=Instrument+Sans:wght@400..700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site-header noprint"><div class="wrap-x">
+<a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 6 17h5l-6 9h22l-6-9h5z" fill="currentColor"/><rect x="14" y="26" width="4" height="4" fill="currentColor"/></svg></span>Northpine</a>
+<nav class="nav" aria-label="Main"><a href="/tools/">Tools</a><a href="/templates/">Templates</a><a href="/guides/">Guides</a><a href="/tally-time/pricing.html">Tally Time</a></nav>
+<details class="menu"><summary aria-label="Menu">Menu</summary><div class="menu-panel"><a href="/tools/">Tools</a><a href="/templates/">Templates</a><a href="/guides/">Guides</a><a href="/tally-time/pricing.html">Tally Time</a></div></details>
+<a class="btn btn-sm header-cta" href="/tally-time/setup.html#install">Install Tally Time</a>
+</div></header>
+<main>
+<section class="masthead"><div class="meta"><div>Template<span>P—04</span></div><div>Format<span>Copy and edit</span></div><div>Cost<span>Free</span></div><div>Updated<span>December 2026</span></div></div>
+<h1>HubSpot ticket pipeline templates</h1>
+<p>Three ready-made ticket pipelines for HubSpot: customer support, customer onboarding, and agency client requests. Each stage says what it means and when a ticket moves on, so your whole team uses the board the same way. Copy one, adjust the [brackets], and set it up in a few minutes.</p>
+</section>
+
+<div class="panel">
+<p><strong>Why stages matter:</strong> HubSpot's reports, SLAs and automation all read the ticket stage. A vague pipeline ("Open, Pending, Closed") hides where tickets get stuck. A clear one shows you, for example, that half your open tickets are really waiting on customers.</p>
+</div>
+
+<h2>Customer support pipeline</h2>
+<p>For help desks answering customer questions and problems. The two "waiting" stages separate time you're blocked by the customer from time you're blocked internally, which is the difference that matters in reports.</p>
+<div class="tpl"><button class="copy" type="button">Copy template</button><pre>Pipeline: Customer support
+Stage 1. New (status: Open)
+  The ticket was just created. Nobody owns it yet.
+  Move on when: an owner is assigned and the priority is set.
+Stage 2. Triaged (status: Open)
+  Owner and priority are set. First response is due by your SLA.
+  Move on when: someone starts work.
+Stage 3. In progress (status: Open)
+  Someone is actively working on it.
+  Move on when: you need something from the customer, or it's fixed.
+Stage 4. Waiting on customer (status: Open, SLA clock paused)
+  You asked the customer for information or access.
+  Move on when: the customer replies (back to In progress).
+Stage 5. Waiting on us / escalated (status: Open)
+  Blocked on another team, a developer or a vendor.
+  Move on when: the blocker clears (back to In progress).
+Stage 6. Resolved (status: Open)
+  You believe it's fixed and told the customer.
+  Move on when: the customer confirms, or after [3] business days with no reply.
+Stage 7. Closed (status: Closed)
+  Done. Time spent and a closing reason are filled in.</pre></div>
+
+<h2>Customer onboarding pipeline</h2>
+<p>For teams that set up new customers after a sale. One ticket per new customer, moving through setup to hand-off.</p>
+<div class="tpl"><button class="copy" type="button">Copy template</button><pre>Pipeline: Customer onboarding
+Stage 1. Kickoff scheduled (status: Open)
+  The deal is won and the kickoff call is booked.
+Stage 2. Access and setup (status: Open)
+  Collecting logins, data and assets from the customer.
+  Move on when: everything on the access checklist is received.
+Stage 3. Configuration (status: Open)
+  Your team is setting up the account, integrations or site.
+Stage 4. Training (status: Open)
+  Training sessions with the customer's team.
+Stage 5. Waiting on customer (status: Open)
+  Blocked on the customer: approvals, content or decisions.
+Stage 6. Go-live (status: Open)
+  Launched. Watching closely for the first [2] weeks.
+Stage 7. Handed off (status: Closed)
+  Moved to the support or account team. Onboarding hours are logged.</pre></div>
+
+<h2>Agency client requests pipeline</h2>
+<p>For agencies handling client requests under a retainer. The "Scoped" stage is the important one: it's where small requests get checked against remaining hours before anyone starts, instead of turning into unbilled work.</p>
+<div class="tpl"><button class="copy" type="button">Copy template</button><pre>Pipeline: Client requests (agencies)
+Stage 1. Request received (status: Open)
+  A client asked for something. Not yet reviewed.
+Stage 2. Scoped (status: Open)
+  Estimated, and checked against the retainer:
+  [ ] In scope and covered by remaining retainer hours
+  [ ] In scope, but the retainer is past 80%: warn the client first
+  [ ] Out of scope: send a quote
+Stage 3. Approved (status: Open)
+  The client approved the estimate or the quote.
+Stage 4. In progress (status: Open)
+  Work is underway. Log time as you go.
+Stage 5. Client review (status: Open)
+  Sent to the client for feedback or approval.
+Stage 6. Done (status: Closed)
+  Delivered. Hours are logged against the client's company for billing.</pre></div>
+
+<h2>Ticket properties that make these pipelines work</h2>
+<p>Stages tell you where a ticket is. Properties tell you what it was and what it cost. These five are worth adding to any of the pipelines above.</p>
+<div class="tpl"><button class="copy" type="button">Copy template</button><pre>Ticket properties to add (Settings > Properties > Ticket properties)
+- Time spent (hours): Number. Filled in before closing, or by a time-tracking app.
+- Billable?: Dropdown with Yes / No. For agencies that bill support time.
+- Closing reason: Dropdown: Fixed, Answered question, Duplicate, Won't fix, No reply from customer.
+- Request type: Dropdown: Bug, How-to question, Change request, Access, Billing.
+- In retainer scope?: Dropdown with Yes / No / Needs quote (agency pipeline only).</pre></div>
+
+<h2>How to set up a pipeline in HubSpot</h2>
+<ol>
+<li>Click the <strong>settings</strong> icon in the top bar.</li>
+<li>In the left menu, go to <strong>Objects &gt; Tickets</strong>, then open the <strong>Pipelines</strong> tab.</li>
+<li>Click <strong>Create pipeline</strong>, name it, and add the stages from the template in order.</li>
+<li>For each stage, set the ticket status to <strong>Open</strong> or <strong>Closed</strong> as the template shows. Only the last stage should be Closed.</li>
+<li>Save. If you have more than one pipeline, check which one new tickets from your inbox or forms go to.</li>
+</ol>
+<p class="small">Menu names change from time to time, and the number of pipelines you can create depends on your HubSpot plan. If a step looks different, search HubSpot's help for "ticket pipelines".</p>
+
+<h2>Five rules for a pipeline people actually use</h2>
+<ul>
+<li><strong>Write down when a ticket moves.</strong> Put the "move on when" lines into your team's handbook. Most messy boards come from people guessing.</li>
+<li><strong>Keep it to five to seven stages.</strong> More than that and tickets get skipped through stages nobody understands.</li>
+<li><strong>Separate "waiting on customer" from "waiting on us".</strong> Then you can pause SLAs fairly and see your real bottlenecks.</li>
+<li><strong>Only one closed stage.</strong> Use a closing reason property instead of several closed stages. It keeps reports simple.</li>
+<li><strong>Record time before closing.</strong> Without it, you can't tell which stage or which client takes the most work.</li>
+</ul>
+
+<section class="panel cta">
+<h2>Know how long each ticket really took</h2>
+<p>A pipeline shows where a ticket is, not how much work it took. <strong>Tally Time</strong> tracks working time on every HubSpot ticket automatically and writes it to a ticket property, so your pipeline reports can show hours, not just counts. It's <a href="/tally-time/setup.html#install">free to install during the beta</a>.</p>
+</section>
+
+<h2>Related</h2>
+<ul>
+<li><a href="/templates/support-sla-template.html">Customer support SLA template</a>: response targets that match the support pipeline.</li>
+<li><a href="/guides/track-time-on-hubspot-tickets.html">How to track time on HubSpot tickets</a>.</li>
+<li><a href="/tools/hubspot-ticket-time-report.html">Free HubSpot ticket time report</a>: hours by company and month from an export.</li>
+</ul>
+
+</main>
+<footer class="site-footer noprint"><div class="wrap-x">
+<div><a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 6 17h5l-6 9h22l-6-9h5z" fill="currentColor"/><rect x="14" y="26" width="4" height="4" fill="currentColor"/></svg></span>Northpine</a><p>Small, focused apps and free tools for HubSpot service teams and agencies.</p></div>
+<div><h4>Free tools</h4><ul>
+<li><a href="/tools/retainer-hours-tracker.html">Retainer hours tracker</a></li>
+<li><a href="/tools/hubspot-ticket-time-report.html">Ticket time report</a></li>
+<li><a href="/tools/support-sla-calculator.html">SLA calculator</a></li>
+<li><a href="/tools/hubspot-service-hub-cost-calculator.html">Service Hub cost calculator</a></li></ul></div>
+<div><h4>Resources</h4><ul>
+<li><a href="/templates/">Templates</a></li>
+<li><a href="/guides/track-retainer-hours.html">Track retainer hours</a></li>
+<li><a href="/guides/track-time-on-hubspot-tickets.html">Time on HubSpot tickets</a></li>
+<li><a href="/tally-time/setup.html">Tally Time setup</a></li></ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="/tally-time/pricing.html">Pricing</a></li>
+<li><a href="mailto:vicedexinfo@gmail.com">Contact</a></li>
+<li><a href="/privacy.html">Privacy</a></li>
+<li><a href="/terms.html">Terms</a></li></ul></div>
+</div><span class="footer-word" aria-hidden="true">Northpine</span><div class="footer-base"><span>© 2026 Northpine Apps · New Jersey, USA</span><span>Not affiliated with or endorsed by HubSpot.</span></div></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.onclick=function(){var t=b.nextElementSibling.innerText;var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy template';},1500);};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){});}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done();}catch(e){}a.remove();}};});
+</script>
+</body>
+</html>
