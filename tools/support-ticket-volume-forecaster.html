@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support Ticket Volume Forecaster and Staffing Calculator (Free) · Northpine Apps</title>
+<meta name="description" content="Free support ticket forecaster: project the next 12 months of ticket volume from your history, growth and seasonality, then see the hours and agents you need each month.">
+<link rel="canonical" href="https://sayedun10.github.io/tools/support-ticket-volume-forecaster.html">
+<style>
+main{max-width:1000px;margin:0 auto;padding:56px 16px}
+.wrap{overflow-x:auto}
+table{width:100%;font-size:15px;margin:12px 0}
+th,td{text-align:left;padding:8px 8px;vertical-align:middle}
+.panel{margin:20px 0}
+.panel p{margin:6px 0}
+.settings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.settings input,.settings select{width:100%}
+.months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:8px}
+.months input{width:100%}
+.months label{font-size:12px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+textarea{width:100%;min-height:64px;font:14px/1.5 var(--mono);padding:10px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);box-sizing:border-box}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:28px 0 10px}
+.cards .tier p{margin:4px 0;font-size:14px}
+.note{font-size:14px;color:var(--faint)}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.bar{width:34%;min-width:90px}
+.bar span{display:block;height:10px;background:var(--pine);border-radius:2px}
+tr.peak td{font-weight:600}
+.sub{margin:18px 0 4px;font-weight:600}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+@media (max-width:760px){.settings{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}.months{grid-template-columns:repeat(3,minmax(0,1fr))}td.bar{display:none}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&amp;family=Instrument+Sans:wght@400..700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site-header noprint"><div class="wrap-x">
+<a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 6 17h5l-6 9h22l-6-9h5z" fill="currentColor"/><rect x="14" y="26" width="4" height="4" fill="currentColor"/></svg></span>Northpine</a>
+<nav class="nav" aria-label="Main"><a href="/tools/">Tools</a><a href="/templates/">Templates</a><a href="/guides/">Guides</a><a href="/tally-time/pricing.html">Tally Time</a></nav>
+<details class="menu"><summary aria-label="Menu">Menu</summary><div class="menu-panel"><a href="/tools/">Tools</a><a href="/templates/">Templates</a><a href="/guides/">Guides</a><a href="/tally-time/pricing.html">Tally Time</a></div></details>
+<a class="btn btn-sm header-cta" href="/tally-time/setup.html#install">Install Tally Time</a>
+</div></header>
+<main>
+<section class="masthead"><div class="meta"><div>Free tool<span>T—07</span></div><div>Runs in<span>Your browser</span></div><div>Sign-up<span>None needed</span></div><div>Your data<span>Stays on your device</span></div></div>
+<h1>Support ticket volume forecaster</h1>
+<p>Project the next 12 months of support tickets from today's volume, your growth and your busy seasons. Then see how many hours of work that is and how many agents you need each month, so you hire before the queue grows, not after.</p>
+</section>
+
+<section class="panel tool">
+<div class="settings">
+<div><label for="base">Tickets per month now</label><input id="base" type="number" min="0" step="10" value="600" inputmode="decimal"></div>
+<div><label for="growth">Growth per year (%)</label><input id="growth" type="number" step="1" value="20" inputmode="decimal"></div>
+<div><label for="aht">Handle time per ticket (min)</label><input id="aht" type="number" min="1" step="1" value="22" inputmode="decimal"></div>
+<div><label for="cap">Productive hours per agent per month</label><input id="cap" type="number" min="1" step="5" value="110" inputmode="decimal"></div>
+<div><label for="start">Forecast starts in</label><select id="start"><option value="0">January</option><option value="1">February</option><option value="2">March</option><option value="3">April</option><option value="4">May</option><option value="5">June</option><option value="6">July</option><option value="7">August</option><option value="8">September</option><option value="9">October</option><option value="10">November</option><option value="11">December</option></select></div>
+<div><label for="buffer">Buffer for leave and spikes (%)</label><input id="buffer" type="number" min="0" max="100" step="5" value="15" inputmode="decimal"></div>
+<div><label for="have">Agents you have today</label><input id="have" type="number" min="0" step="1" value="4" inputmode="decimal"></div>
+</div>
+
+<p class="sub">Seasonality: each month's volume as a % of a normal month</p>
+<div class="presets">
+<button type="button" class="ghost" data-p="flat">Flat</button>
+<button type="button" class="ghost" data-p="q4">Retail: Nov and Dec peak</button>
+<button type="button" class="ghost" data-p="b2b">B2B: summer and December dip</button>
+<button type="button" class="ghost" data-p="jan">Renewals: January peak</button>
+</div>
+<div class="months"><div><label for="m0">Jan</label><input id="m0" type="number" min="0" step="5" value="100" inputmode="decimal"></div><div><label for="m1">Feb</label><input id="m1" type="number" min="0" step="5" value="100" inputmode="decimal"></div><div><label for="m2">Mar</label><input id="m2" type="number" min="0" step="5" value="100" inputmode="decimal"></div><div><label for="m3">Apr</label><input id="m3" type="number" min="0" step="5" value="100" inputmode="decimal"></div><div><label for="m4">May</label><input id="m4" type="number" min="0" step="5" value="100" inputmode="decimal"></div><div><label for="m5">Jun</label><input id="m5" type="number" min="0" step="5" value="100" inputmode="decimal"></div><div><label for="m6">Jul</label><input id="m6" type="number" min="0" step="5" value="100" inputmode="decimal"></div><div><label for="m7">Aug</label><input id="m7" type="number" min="0" step="5" value="100" inputmode="decimal"></div><div><label for="m8">Sep</label><input id="m8" type="number" min="0" step="5" value="100" inputmode="decimal"></div><div><label for="m9">Oct</label><input id="m9" type="number" min="0" step="5" value="100" inputmode="decimal"></div><div><label for="m10">Nov</label><input id="m10" type="number" min="0" step="5" value="100" inputmode="decimal"></div><div><label for="m11">Dec</label><input id="m11" type="number" min="0" step="5" value="100" inputmode="decimal"></div></div>
+
+<p class="sub"><label for="hist" style="font:inherit">Optional: paste last year's monthly ticket counts, January to December</label></p>
+<textarea id="hist" placeholder="e.g. 520, 480, 510, 495, 470, 430, 410, 425, 540, 580, 640, 610"></textarea>
+<div class="actions"><button type="button" class="ghost" id="usehist">Use my history for seasonality</button><span class="note" id="histmsg" aria-live="polite"></span></div>
+</section>
+
+<div class="cards" id="cards" aria-live="polite"></div>
+
+<h2>Month by month</h2>
+<div class="wrap"><table id="fc"></table></div>
+<div class="actions"><button type="button" class="ghost" id="csv">Download CSV</button></div>
+<p class="note">Tickets = tickets now × seasonality ÷ the average of your seasonality × growth to that month. Hours = tickets × handle time. Agents = hours × (1 + buffer) ÷ productive hours per agent.</p>
+
+<section class="panel cta">
+<h2>The forecast is only as good as your handle time</h2>
+<p>Most teams guess handle time, and a guess that's 5 minutes low hides a whole agent. <strong>Tally Time</strong> records the time your team actually spends on each HubSpot ticket, so your real average is one report away. It's <a href="/tally-time/setup.html#install">free to install during the beta</a>.</p>
+</section>
+
+<h2>How to get good inputs from HubSpot</h2>
+<ol>
+<li><strong>Tickets per month.</strong> Create a ticket report that counts tickets by create date, grouped by month. Use the average of the last three months, not your best or worst month.</li>
+<li><strong>Seasonality.</strong> From the same report, copy last year's twelve monthly counts into the box above and click "Use my history". Less than a year of data? Pick the preset closest to your business and adjust.</li>
+<li><strong>Growth.</strong> Ticket volume tends to follow customer count. If you expect 20% more customers next year, start at 20%, then lower it if your product or help docs are improving.</li>
+<li><strong>Handle time.</strong> The working minutes per ticket, across all replies. HubSpot's "time to close" measures how long a ticket was open, which is much longer. Track working time on tickets, or time a sample of 30 tickets by hand. See <a href="/guides/track-time-on-hubspot-tickets.html">how to track time on HubSpot tickets</a>.</li>
+<li><strong>Productive hours.</strong> A full-time agent rarely has more than 100 to 120 hours a month for tickets once meetings, training and breaks are taken out.</li>
+</ol>
+<p>These are planning estimates, not guarantees. Check the forecast against real volume each month and adjust.</p>
+
+<h2>Using the forecast</h2>
+<ul>
+<li><strong>Hire ahead of the peak.</strong> A new agent usually needs several weeks before they're fully productive. If the table shows a gap in October, start hiring in the summer.</li>
+<li><strong>Shrink the peak instead.</strong> Look at what drives the busiest months. A help article or a <a href="/templates/canned-responses-support-snippets.html">canned response</a> for the top three questions can take a lot of tickets out of the forecast.</li>
+<li><strong>Set targets you can staff.</strong> Response times promised in your <a href="/templates/support-sla-template.html">SLA</a> should hold in the peak month, not just the average one. The <a href="/tools/support-sla-calculator.html">SLA calculator</a> checks that.</li>
+<li><strong>Agencies:</strong> run it per client to see which retainers will need more hours, then use the <a href="/tools/agency-retainer-pricing-calculator.html">retainer pricing calculator</a> before renewal.</li>
+</ul>
+
+<h2>Common questions</h2>
+<h3>How do I forecast support tickets?</h3>
+<p>Start from your current monthly volume, apply expected growth, and adjust each month by how busy it usually is compared with a normal month. That's what this tool does.</p>
+<h3>How many tickets can one support agent handle?</h3>
+<p>Divide productive hours by handle time. With 110 hours a month and 22 minutes a ticket, that's about 300 tickets a month. Complex B2B tickets can take far longer.</p>
+<h3>Why add a buffer?</h3>
+<p>Holidays, sick days and surprise spikes happen in every team. A 10% to 20% buffer keeps response times steady when they do.</p>
+
+<h2>Related free tools</h2>
+<ul>
+<li><a href="/tools/hubspot-ticket-time-report.html">Ticket time report</a>: hours by company, month and owner from a HubSpot export.</li>
+<li><a href="/tools/billable-utilization-calculator.html">Billable utilization calculator</a>: how much of your team's time is billable.</li>
+<li><a href="/tools/hubspot-service-hub-cost-calculator.html">Service Hub cost calculator</a>: price the seats your forecast says you need.</li>
+</ul>
+
+</main>
+<footer class="site-footer noprint"><div class="wrap-x">
+<div><a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 6 17h5l-6 9h22l-6-9h5z" fill="currentColor"/><rect x="14" y="26" width="4" height="4" fill="currentColor"/></svg></span>Northpine</a><p>Small, focused apps and free tools for HubSpot service teams and agencies.</p></div>
+<div><h4>Free tools</h4><ul>
+<li><a href="/tools/retainer-hours-tracker.html">Retainer hours tracker</a></li>
+<li><a href="/tools/hubspot-ticket-time-report.html">Ticket time report</a></li>
+<li><a href="/tools/support-sla-calculator.html">SLA calculator</a></li>
+<li><a href="/tools/hubspot-service-hub-cost-calculator.html">Service Hub cost calculator</a></li></ul></div>
+<div><h4>Resources</h4><ul>
+<li><a href="/templates/">Templates</a></li>
+<li><a href="/guides/track-retainer-hours.html">Track retainer hours</a></li>
+<li><a href="/guides/track-time-on-hubspot-tickets.html">Time on HubSpot tickets</a></li>
+<li><a href="/tally-time/setup.html">Tally Time setup</a></li></ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="/tally-time/pricing.html">Pricing</a></li>
+<li><a href="mailto:vicedexinfo@gmail.com">Contact</a></li>
+<li><a href="/privacy.html">Privacy</a></li>
+<li><a href="/terms.html">Terms</a></li></ul></div>
+</div><span class="footer-word" aria-hidden="true">Northpine</span><div class="footer-base"><span>© 2026 Northpine Apps · New Jersey, USA</span><span>Not affiliated with or endorsed by HubSpot.</span></div></footer>
+<script>
+(function(){
+var KEY='np-forecaster-v1',$=function(i){return document.getElementById(i)};
+var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var ids=['base','growth','aht','cap','start','buffer','have','hist'];for(var i=0;i<12;i++)ids.push('m'+i);
+var P={flat:[100,100,100,100,100,100,100,100,100,100,100,100],q4:[90,80,85,90,95,95,95,100,100,110,140,150],b2b:[110,105,105,100,100,90,80,80,105,110,105,80],jan:[150,120,105,95,90,90,90,90,95,95,90,90]};
+$('start').value=String((new Date().getMonth()+1)%12);
+try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)ids.forEach(function(k){if(s[k]!=null)$(k).value=s[k]})}catch(e){}
+function num(k){var n=parseFloat($(k).value);return isFinite(n)?n:0}
+function fmt(n,d){return n.toLocaleString('en-US',{maximumFractionDigits:d||0,minimumFractionDigits:d||0})}
+var rows=[];
+function calc(){
+  var st={};ids.forEach(function(k){st[k]=$(k).value});try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+  var base=Math.max(0,num('base')),g=num('growth')/100,aht=Math.max(0,num('aht')),cap=Math.max(1,num('cap')),buf=Math.max(0,num('buffer'))/100,have=Math.max(0,num('have')),start=parseInt($('start').value,10)||0;
+  var m=[],sum=0;for(var i=0;i<12;i++){m[i]=Math.max(0,num('m'+i));sum+=m[i]}var avg=sum/12||1;
+  rows=[];var max=0,peak=0,tot=0,totH=0,gap=null,y=new Date().getFullYear()+(start<new Date().getMonth()?1:0);
+  for(var k=0;k<12;k++){var mo=(start+k)%12,yr=y+Math.floor((start+k)/12);
+    var t=base*(m[mo]/avg)*Math.pow(1+g,(k+1)/12),h=t*aht/60,a=h*(1+buf)/cap;
+    rows.push({label:MN[mo]+' '+yr,t:t,h:h,a:a});tot+=t;totH+=h;if(t>max){max=t;peak=k}
+    if(gap===null&&Math.ceil(a-1e-9)>have)gap=k;}
+  var pk=rows[peak],need=Math.ceil(pk.a-1e-9);
+  $('cards').innerHTML=
+   '<div class="tier"><span class="label">Tickets, next 12 months</span><div class="big">'+fmt(tot)+'</div><p>About '+fmt(tot/12)+' a month</p></div>'+
+   '<div class="tier pick"><span class="label">Peak month</span><div class="big">'+pk.label+'</div><p>'+fmt(pk.t)+' tickets · '+fmt(pk.h)+' hours</p></div>'+
+   '<div class="tier"><span class="label">Agents needed at peak</span><div class="big">'+need+'</div><p>'+fmt(pk.a,2)+' with your '+Math.round(buf*100)+'% buffer</p></div>'+
+   '<div class="tier"><span class="label">Staffing gap</span><div class="big">'+(gap===null?'None':rows[gap].label)+'</div><p>'+(gap===null?'Your '+fmt(have)+' agents cover every month':'First month you need more than '+fmt(have)+' agents')+'</p></div>';
+  var html='<thead><tr><th>Month</th><th class="n">Tickets</th><th class="bar" aria-hidden="true"></th><th class="n">Work hours</th><th class="n">Agents needed</th><th class="n">Vs your team</th></tr></thead><tbody>';
+  rows.forEach(function(r,k){var n=Math.ceil(r.a-1e-9),d=n-have;html+='<tr'+(k===peak?' class="peak"':'')+'><td>'+r.label+'</td><td class="n">'+fmt(r.t)+'</td><td class="bar" aria-hidden="true"><span style="width:'+(max?Math.round(r.t/max*100):0)+'%"></span></td><td class="n">'+fmt(r.h)+'</td><td class="n">'+fmt(r.a,2)+' → '+n+'</td><td class="n">'+(d>0?'Hire '+d:d===0?'Even':(-d)+' spare')+'</td></tr>'});
+  $('fc').innerHTML=html+'<tr><td><strong>Total</strong></td><td class="n"><strong>'+fmt(tot)+'</strong></td><td class="bar"></td><td class="n"><strong>'+fmt(totH)+'</strong></td><td></td><td></td></tr></tbody>';
+}
+document.querySelectorAll('[data-p]').forEach(function(b){b.addEventListener('click',function(){var v=P[b.getAttribute('data-p')];for(var i=0;i<12;i++)$('m'+i).value=v[i];calc()})});
+$('usehist').addEventListener('click',function(){
+  var v=($('hist').value.match(/-?\d+(\.\d+)?/g)||[]).map(Number);
+  if(v.length!==12){$('histmsg').textContent='Paste exactly 12 numbers, January to December. Found '+v.length+'.';return}
+  var s=v.reduce(function(a,b){return a+b},0);if(s<=0){$('histmsg').textContent='The counts add up to zero.';return}
+  var avg=s/12;for(var i=0;i<12;i++)$('m'+i).value=Math.round(v[i]/avg*100);
+  $('histmsg').textContent='Seasonality set from your history (average '+fmt(avg)+' tickets a month).';calc();
+});
+$('csv').addEventListener('click',function(){
+  var q=function(x){x=String(x);if(/^[=+\-@\t\r]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'};
+  var lines=[['Month','Tickets','Work hours','Agents needed (exact)','Agents needed (rounded up)'].map(q).join(',')];
+  rows.forEach(function(r){lines.push([r.label,Math.round(r.t),Math.round(r.h),r.a.toFixed(2),Math.ceil(r.a-1e-9)].map(q).join(','))});
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));a.download='ticket-forecast.csv';document.body.appendChild(a);a.click();a.remove();
+});
+ids.forEach(function(k){$(k).addEventListener('input',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
