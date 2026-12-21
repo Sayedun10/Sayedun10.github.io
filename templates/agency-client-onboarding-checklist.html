@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agency Client Onboarding Checklist (Free, Interactive) · Northpine Apps</title>
+<meta name="description" content="Free client onboarding checklist for agencies: 36 steps from signed contract to first monthly report, covering kickoff, HubSpot access, support setup, retainer hours and the first 30 days. Tick, print or copy.">
+<link rel="canonical" href="https://sayedun10.github.io/templates/agency-client-onboarding-checklist.html">
+<style>
+main{max-width:760px;margin:0 auto;padding:56px 16px}
+.panel{margin:24px 0}.panel p{margin:6px 0}
+.small{font-size:14px}
+.progress{position:sticky;top:64px;z-index:5;background:var(--bg,var(--paper));padding:12px 0;margin:8px 0 0;border-bottom:1px solid var(--line-2)}
+.progress .row1{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.progress .n{font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.track{height:8px;background:var(--line-2);border-radius:4px;margin-top:10px;overflow:hidden}
+.track span{display:block;height:100%;width:0;background:var(--pine);transition:width .2s}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.client{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 4px}
+.client input{flex:1 1 220px;min-width:0}
+.phase .when{font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin:-4px 0 8px}
+ul.check{list-style:none;padding:0;margin:0}
+ul.check li{border-top:1px solid var(--line-2);padding:10px 0}
+ul.check label{display:flex!important;gap:12px;align-items:flex-start;cursor:pointer;margin:0;font:400 16px/1.5 var(--font)!important;text-transform:none;letter-spacing:0;color:var(--ink)!important}
+ul.check small{font-family:var(--font)}
+ul.check input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--pine)}
+ul.check small{display:block;color:var(--faint);font-size:14px}
+ul.check input:checked + span{text-decoration:line-through;text-decoration-color:var(--faint);color:var(--faint)}
+@media print{.progress{position:static}.actions,.client button,.panel.cta{display:none!important}ul.check li{break-inside:avoid}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&amp;family=Instrument+Sans:wght@400..700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site-header noprint"><div class="wrap-x">
+<a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 6 17h5l-6 9h22l-6-9h5z" fill="currentColor"/><rect x="14" y="26" width="4" height="4" fill="currentColor"/></svg></span>Northpine</a>
+<nav class="nav" aria-label="Main"><a href="/tools/">Tools</a><a href="/templates/">Templates</a><a href="/guides/">Guides</a><a href="/tally-time/pricing.html">Tally Time</a></nav>
+<details class="menu"><summary aria-label="Menu">Menu</summary><div class="menu-panel"><a href="/tools/">Tools</a><a href="/templates/">Templates</a><a href="/guides/">Guides</a><a href="/tally-time/pricing.html">Tally Time</a></div></details>
+<a class="btn btn-sm header-cta" href="/tally-time/setup.html#install">Install Tally Time</a>
+</div></header>
+<main>
+<section class="masthead"><div class="meta"><div>Template<span>P—06</span></div><div>Format<span>Interactive checklist</span></div><div>Cost<span>Free</span></div><div>Updated<span>December 2026</span></div></div>
+<h1>Agency client onboarding checklist</h1>
+<p>36 steps from signed contract to the first monthly report, for agencies that support clients in HubSpot. Tick steps as you go, and your progress is saved in this browser. Print it, or copy it into your project tool as a plain list.</p>
+</section>
+
+<div class="panel">
+<p><strong>Why onboarding decides the retainer:</strong> most disputes in month three start in week one. The client was never told what's out of scope, requests arrived through five channels, or nobody tracked hours until the invoice. This checklist closes those gaps before they cost you.</p>
+</div>
+
+<div class="client"><label for="client" class="label">Client</label><input id="client" type="text" placeholder="Client name (optional, saved with your ticks)"></div>
+<div class="progress noprint" aria-live="polite"><div class="row1"><span class="n" id="count">0 of 36 done</span><div class="actions"><button type="button" class="ghost" id="copy">Copy as text</button><button type="button" class="ghost" id="print">Print</button><button type="button" class="ghost" id="reset">Reset</button></div></div><div class="track"><span id="bar"></span></div></div>
+
+<section class="phase"><h2>Before kickoff</h2><p class="when">Day 0, contract signed</p><ul class="check">
+<li><label><input type="checkbox" data-i="0"><span>Countersign the agreement and file it where the whole team can find it<small>Include the scope, hours, rollover and overage terms. Our <a href="/templates/retainer-agreement-hours-clause.html">retainer clause</a> covers these.</small></span></label></li>
+<li><label><input type="checkbox" data-i="1"><span>Create the company record in HubSpot and associate the main contacts</span></label></li>
+<li><label><input type="checkbox" data-i="2"><span>Record the retainer details on the company<small>Monthly hours, start date, renewal date and rate, so nobody has to dig for the contract.</small></span></label></li>
+<li><label><input type="checkbox" data-i="3"><span>Send the first invoice or set up recurring billing</span></label></li>
+<li><label><input type="checkbox" data-i="4"><span>Send the welcome email with the kickoff date and what to prepare</span></label></li>
+<li><label><input type="checkbox" data-i="5"><span>Assign an account lead and a backup</span></label></li>
+</ul></section>
+<section class="phase"><h2>Kickoff call</h2><p class="when">Week 1</p><ul class="check">
+<li><label><input type="checkbox" data-i="6"><span>Confirm goals and what success looks like in 90 days<small>Write them down in the client&#x27;s words.</small></span></label></li>
+<li><label><input type="checkbox" data-i="7"><span>Walk through what&#x27;s in scope and what isn&#x27;t<small>Give two real examples of out-of-scope requests and how they&#x27;d be quoted.</small></span></label></li>
+<li><label><input type="checkbox" data-i="8"><span>Agree how the client sends requests<small>One channel, such as a support email or form, so nothing lives in DMs.</small></span></label></li>
+<li><label><input type="checkbox" data-i="9"><span>Agree response times by priority<small>Match your <a href="/templates/support-sla-template.html">SLA</a>. Don&#x27;t promise faster in the call than the contract says.</small></span></label></li>
+<li><label><input type="checkbox" data-i="10"><span>Explain how hours are tracked and when they&#x27;ll hear about them<small>For example: a heads-up at 80% and a summary at month end.</small></span></label></li>
+<li><label><input type="checkbox" data-i="11"><span>Name the client&#x27;s decision maker and who can approve extra work</span></label></li>
+<li><label><input type="checkbox" data-i="12"><span>Book the first monthly check-in</span></label></li>
+</ul></section>
+<section class="phase"><h2>Access and HubSpot setup</h2><p class="when">Week 1</p><ul class="check">
+<li><label><input type="checkbox" data-i="13"><span>Get access to the client&#x27;s HubSpot portal with the right permissions<small>Ask for a user seat or partner access instead of sharing logins.</small></span></label></li>
+<li><label><input type="checkbox" data-i="14"><span>Get access to the other tools you&#x27;ll work in<small>Website, analytics, ads, domain, email sending.</small></span></label></li>
+<li><label><input type="checkbox" data-i="15"><span>Store every login in a password manager, never in email or chat</span></label></li>
+<li><label><input type="checkbox" data-i="16"><span>Audit the portal: users, properties, pipelines, workflows and integrations<small>Note anything broken before you change anything, so it isn&#x27;t blamed on you.</small></span></label></li>
+<li><label><input type="checkbox" data-i="17"><span>Set up or tidy the <a href="/templates/hubspot-ticket-pipeline-templates.html">ticket pipeline</a> the client&#x27;s requests will use</span></label></li>
+<li><label><input type="checkbox" data-i="18"><span>Add the ticket properties you&#x27;ll report on<small>Category, priority, billable yes or no, and time spent.</small></span></label></li>
+</ul></section>
+<section class="phase"><h2>Support and hours</h2><p class="when">Week 1 to 2</p><ul class="check">
+<li><label><input type="checkbox" data-i="19"><span>Connect the request channel to tickets so every request creates one</span></label></li>
+<li><label><input type="checkbox" data-i="20"><span>Make sure new tickets are associated with the client&#x27;s company</span></label></li>
+<li><label><input type="checkbox" data-i="21"><span>Set up time tracking on tickets<small>Without it, month-end hours are rebuilt from memory and usually come out low.</small></span></label></li>
+<li><label><input type="checkbox" data-i="22"><span>Set an 80% hours warning for the account lead</span></label></li>
+<li><label><input type="checkbox" data-i="23"><span>Load your <a href="/templates/canned-responses-support-snippets.html">canned responses</a> for common replies</span></label></li>
+<li><label><input type="checkbox" data-i="24"><span>Test the full loop: send a request, reply, log time, close<small>Do it once yourself before the client does it for real.</small></span></label></li>
+</ul></section>
+<section class="phase"><h2>First 30 days</h2><p class="when">Weeks 2 to 4</p><ul class="check">
+<li><label><input type="checkbox" data-i="25"><span>Deliver one quick, visible win in the first two weeks</span></label></li>
+<li><label><input type="checkbox" data-i="26"><span>Send a short weekly update while the relationship is new</span></label></li>
+<li><label><input type="checkbox" data-i="27"><span>Check ticket associations every week, not just at month end</span></label></li>
+<li><label><input type="checkbox" data-i="28"><span>Check hours used against the retainer at mid-month</span></label></li>
+<li><label><input type="checkbox" data-i="29"><span>Note any scope creep and raise it early, with a quote</span></label></li>
+</ul></section>
+<section class="phase"><h2>First month end</h2><p class="when">Day 30</p><ul class="check">
+<li><label><input type="checkbox" data-i="30"><span>Total hours by client from your ticket data</span></label></li>
+<li><label><input type="checkbox" data-i="31"><span>Send the <a href="/templates/client-hours-report-email.html">monthly hours summary</a> before the invoice</span></label></li>
+<li><label><input type="checkbox" data-i="32"><span>Invoice overage, if any, as a separate line</span></label></li>
+<li><label><input type="checkbox" data-i="33"><span>Hold the monthly check-in: wins, hours, next month&#x27;s priorities</span></label></li>
+<li><label><input type="checkbox" data-i="34"><span>Ask one question: what should we do differently next month?</span></label></li>
+<li><label><input type="checkbox" data-i="35"><span>Update the onboarding checklist with anything you missed this time</span></label></li>
+</ul></section>
+
+<section class="panel cta">
+<h2>Make "set up time tracking" a two-minute step</h2>
+<p><strong>Tally Time</strong> records working time on every HubSpot ticket, shows "12 of 20 hours used" on the client's company record, and warns you at 80%. Add it during onboarding and month end is a matter of reading the number. <a href="/tally-time/setup.html#install">Install it free during the beta</a>.</p>
+</section>
+
+<h2>Tips for a smooth onboarding</h2>
+<ul>
+<li><strong>Use the same checklist for every client.</strong> Duplicate it in your project tool, or reset this page per client. Consistency is what makes it work.</li>
+<li><strong>Put out-of-scope in writing early.</strong> Agreeing it in the kickoff call is far easier than arguing it on an invoice.</li>
+<li><strong>Start tracking hours on day one,</strong> even before the first real request. The first month sets the client's expectations for every month after.</li>
+<li><strong>Price it right first.</strong> If the scope you hear in kickoff is bigger than the retainer, check the numbers in the <a href="/tools/agency-retainer-pricing-calculator.html">retainer pricing calculator</a> before you start.</li>
+</ul>
+
+<h2>Common questions</h2>
+<h3>How long should agency client onboarding take?</h3>
+<p>Most of the setup fits in the first two weeks. Treat the first 30 days as onboarding, though, because the first month end is when habits around requests and hours are set.</p>
+<h3>Should the client have their own HubSpot portal?</h3>
+<p>Usually, yes. Working in the client's portal keeps their data theirs. Track your own time and requests in your agency's portal, with the client as a company record.</p>
+<h3>Can I use this checklist in HubSpot?</h3>
+<p>Yes. Copy it as text and paste the steps into tasks on the client's company record, or into a task queue for the account lead.</p>
+
+<script>
+(function(){
+var KEY='np-onboarding-v1',$=function(i){return document.getElementById(i)};
+var P=[["Before kickoff", ["Countersign the agreement and file it where the whole team can find it", "Create the company record in HubSpot and associate the main contacts", "Record the retainer details on the company", "Send the first invoice or set up recurring billing", "Send the welcome email with the kickoff date and what to prepare", "Assign an account lead and a backup"]], ["Kickoff call", ["Confirm goals and what success looks like in 90 days", "Walk through what's in scope and what isn't", "Agree how the client sends requests", "Agree response times by priority", "Explain how hours are tracked and when they'll hear about them", "Name the client's decision maker and who can approve extra work", "Book the first monthly check-in"]], ["Access and HubSpot setup", ["Get access to the client's HubSpot portal with the right permissions", "Get access to the other tools you'll work in", "Store every login in a password manager, never in email or chat", "Audit the portal: users, properties, pipelines, workflows and integrations", "Set up or tidy the ticket pipeline the client's requests will use", "Add the ticket properties you'll report on"]], ["Support and hours", ["Connect the request channel to tickets so every request creates one", "Make sure new tickets are associated with the client's company", "Set up time tracking on tickets", "Set an 80% hours warning for the account lead", "Load your canned responses for common replies", "Test the full loop: send a request, reply, log time, close"]], ["First 30 days", ["Deliver one quick, visible win in the first two weeks", "Send a short weekly update while the relationship is new", "Check ticket associations every week, not just at month end", "Check hours used against the retainer at mid-month", "Note any scope creep and raise it early, with a quote"]], ["First month end", ["Total hours by client from your ticket data", "Send the monthly hours summary before the invoice", "Invoice overage, if any, as a separate line", "Hold the monthly check-in: wins, hours, next month's priorities", "Ask one question: what should we do differently next month?", "Update the onboarding checklist with anything you missed this time"]]];
+var boxes=[].slice.call(document.querySelectorAll('ul.check input'));
+var st={c:'',d:[]};try{st=JSON.parse(localStorage.getItem(KEY)||'null')||st}catch(e){}
+$('client').value=st.c||'';boxes.forEach(function(b,i){b.checked=!!(st.d&&st.d[i])});
+function save(){st={c:$('client').value,d:boxes.map(function(b){return b.checked?1:0})};try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function upd(){var d=boxes.filter(function(b){return b.checked}).length;$('count').textContent=d+' of '+boxes.length+' done';$('bar').style.width=Math.round(d/boxes.length*100)+'%'}
+boxes.forEach(function(b){b.addEventListener('change',function(){save();upd()})});
+$('client').addEventListener('input',save);
+$('print').addEventListener('click',function(){window.print()});
+$('reset').addEventListener('click',function(){if(!confirm('Clear all ticks and the client name?'))return;boxes.forEach(function(b){b.checked=false});$('client').value='';save();upd()});
+$('copy').addEventListener('click',function(){
+  var k=0,lines=[($('client').value?$('client').value+': ':'')+'Client onboarding checklist',''];
+  P.forEach(function(p){lines.push(p[0]);p[1].forEach(function(t){lines.push((boxes[k].checked?'[x] ':'[ ] ')+t);k++});lines.push('')});
+  var t=lines.join('\n'),b=$('copy'),done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy as text'},1500)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){})}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+});
+upd();
+})();
+</script>
+</body>
+</html>
