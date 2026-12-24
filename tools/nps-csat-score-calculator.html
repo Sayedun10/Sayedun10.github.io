@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NPS and CSAT Score Calculator with Margin of Error (Free) · Northpine Apps</title>
+<meta name="description" content="Free NPS and CSAT calculator: paste survey scores or enter counts to get your Net Promoter Score or customer satisfaction score, the margin of error, and whether a change since last period is real.">
+<link rel="canonical" href="https://sayedun10.github.io/tools/nps-csat-score-calculator.html">
+<style>
+main{max-width:1000px;margin:0 auto;padding:56px 16px}
+.panel{margin:20px 0}
+.panel p{margin:6px 0}
+.wrap{overflow-x:auto}
+table{width:100%;font-size:15px;margin:12px 0}
+th,td{text-align:left;padding:8px}
+td.n,th.n{text-align:right;white-space:nowrap}
+.counts{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:8px;margin-top:8px}
+.counts input{width:100%;min-width:0;text-align:center;padding-left:2px!important;padding-right:2px!important}
+.counts label{text-align:center;font-size:12px}
+.counts .det label{color:var(--over)!important}
+.counts .pro label{color:var(--pine)!important}
+.settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.settings input,.settings select{width:100%}
+textarea{width:100%;min-height:64px;font:14px/1.5 var(--mono);padding:10px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);box-sizing:border-box}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.sub{margin:18px 0 4px;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:28px 0 10px}
+.cards .tier p{margin:4px 0;font-size:14px}
+.split{display:flex;height:14px;border-radius:3px;overflow:hidden;margin:16px 0 6px;background:var(--line-2)}
+.split span{display:block;height:100%}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--faint)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.c-det{background:var(--over)}.c-pas{background:var(--faint)}.c-pro{background:var(--pine)}
+.note{font-size:14px;color:var(--faint)}
+[hidden]{display:none!important}
+@media (max-width:760px){.counts{grid-template-columns:repeat(4,minmax(0,1fr))}.cards{grid-template-columns:1fr 1fr}.settings{grid-template-columns:1fr}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&amp;family=Instrument+Sans:wght@400..700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site-header noprint"><div class="wrap-x">
+<a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 6 17h5l-6 9h22l-6-9h5z" fill="currentColor"/><rect x="14" y="26" width="4" height="4" fill="currentColor"/></svg></span>Northpine</a>
+<nav class="nav" aria-label="Main"><a href="/tools/">Tools</a><a href="/templates/">Templates</a><a href="/guides/">Guides</a><a href="/tally-time/pricing.html">Tally Time</a></nav>
+<details class="menu"><summary aria-label="Menu">Menu</summary><div class="menu-panel"><a href="/tools/">Tools</a><a href="/templates/">Templates</a><a href="/guides/">Guides</a><a href="/tally-time/pricing.html">Tally Time</a></div></details>
+<a class="btn btn-sm header-cta" href="/tally-time/setup.html#install">Install Tally Time</a>
+</div></header>
+<main>
+<section class="masthead"><div class="meta"><div>Free tool<span>T—08</span></div><div>Runs in<span>Your browser</span></div><div>Sign-up<span>None needed</span></div><div>Your data<span>Stays on your device</span></div></div>
+<h1>NPS and CSAT score calculator</h1>
+<p>Paste your survey scores or type in the counts, and get your Net Promoter Score or customer satisfaction score with the part most calculators skip: the margin of error. Add last period's score to see whether a change is real or just noise from a small sample.</p>
+</section>
+
+<section class="panel tool">
+<div class="tabs" role="group" aria-label="Survey type"><button type="button" data-m="nps" aria-pressed="true">NPS (0 to 10)</button><button type="button" data-m="csat" aria-pressed="false">CSAT (1 to 5)</button></div>
+
+<p class="sub" id="countsTitle">How many people gave each score</p>
+<div class="counts" id="counts"></div>
+
+<p class="sub"><label for="paste" style="font:inherit;text-transform:none;letter-spacing:0;color:inherit">Or paste the raw scores, one per line or separated by commas</label></p>
+<textarea id="paste" placeholder="e.g. a column copied from a HubSpot survey export: 10, 9, 7, 3, 10, 8"></textarea>
+<div class="actions"><button type="button" class="ghost" id="usepaste">Count these scores</button><span class="note" id="pastemsg" aria-live="polite"></span></div>
+
+<div class="settings">
+<div><label for="prev">Last period's score (optional)</label><input id="prev" type="number" step="1" placeholder="e.g. 32" inputmode="decimal"></div>
+<div><label for="prevn">Last period's responses (optional)</label><input id="prevn" type="number" min="0" step="1" placeholder="e.g. 120" inputmode="decimal"></div>
+<div id="topwrap"><label for="top">Count as satisfied</label><select id="top"><option value="2" selected>4 and 5 (top two)</option><option value="1">5 only (top box)</option></select></div>
+</div>
+</section>
+
+<div class="cards" id="cards" aria-live="polite"></div>
+<div id="splitwrap"><div class="split" id="split"></div><div class="legend" id="legend"></div></div>
+
+<h2>What the numbers mean</h2>
+<div class="wrap"><table>
+<thead><tr><th></th><th>Net Promoter Score</th><th>CSAT</th></tr></thead>
+<tbody>
+<tr><td><strong>Question</strong></td><td>How likely are you to recommend us to a friend or colleague? (0 to 10)</td><td>How satisfied were you with this interaction? (usually 1 to 5)</td></tr>
+<tr><td><strong>Formula</strong></td><td>% promoters (9 and 10) minus % detractors (0 to 6)</td><td>% of responses that are satisfied (usually 4 and 5)</td></tr>
+<tr><td><strong>Range</strong></td><td>−100 to +100</td><td>0% to 100%</td></tr>
+<tr><td><strong>Measures</strong></td><td>Loyalty to the company overall</td><td>How one ticket or conversation went</td></tr>
+<tr><td><strong>Best for</strong></td><td>Quarterly or twice-yearly relationship surveys</td><td>A survey sent when each ticket closes</td></tr>
+</tbody></table></div>
+
+<h2>Why the margin of error matters</h2>
+<p>With 40 responses, an NPS of 30 could easily be anywhere from about 5 to 55. A drop from 34 to 28 on a sample that size is almost always noise, not a trend. The calculator shows the 95% margin of error, so you can tell the difference before you report a change to anyone.</p>
+<ul>
+<li><strong>Collect more responses</strong> before you act on small movements. The margin shrinks with the square root of the sample, so four times the responses halves it.</li>
+<li><strong>Compare like with like:</strong> the same question, the same channel and the same kind of customer each period.</li>
+<li><strong>Be careful with benchmarks.</strong> Published "average NPS" figures vary widely by industry, region and how the survey was sent. Your own trend over time is the most reliable comparison.</li>
+</ul>
+<p class="note">Method: NPS margin uses the standard error of the difference between the promoter and detractor shares; CSAT uses the standard error of a proportion. Both use a 95% normal approximation, which is rough under about 30 responses.</p>
+
+<section class="panel cta">
+<h2>Low scores often start with slow tickets</h2>
+<p>When CSAT drops, the first question is usually "which tickets took the longest?". <strong>Tally Time</strong> records the working time on every HubSpot ticket, so you can see where the effort went and which clients or categories need it. It's <a href="/tally-time/setup.html#install">free to install during the beta</a>.</p>
+</section>
+
+<h2>Getting the scores out of HubSpot</h2>
+<ol>
+<li>HubSpot's customer feedback tools include NPS and customer satisfaction surveys on some Service Hub plans. Search HubSpot for <strong>Feedback surveys</strong> to find them, as menu names change.</li>
+<li>Open the survey and go to its responses. Export them, or filter the response list to the period you want.</li>
+<li>Copy the column with the scores and paste it into the box above. The calculator ignores anything that isn't a valid score for the selected survey.</li>
+<li>Send CSAT when a ticket closes and pair it with time spent and first response time. Our <a href="/tools/support-sla-calculator.html">SLA calculator</a> helps you set response targets that keep scores up.</li>
+</ol>
+
+<h2>Common questions</h2>
+<h3>How is NPS calculated?</h3>
+<p>Subtract the percentage of detractors (scores 0 to 6) from the percentage of promoters (9 and 10). Passives (7 and 8) count in the total but not in either group.</p>
+<h3>What is a good CSAT score?</h3>
+<p>It depends on your industry and how you ask, so treat any single number with caution. A steady or rising score on a large enough sample matters more than hitting an outside benchmark.</p>
+<h3>How many responses do I need?</h3>
+<p>For NPS, around 100 responses gives a margin of error of roughly ±15 points for a typical spread of scores, and about 400 responses brings it near ±8. For CSAT, 100 responses near 85% satisfied gives about ±7 points.</p>
+
+<h2>Related free tools</h2>
+<ul>
+<li><a href="/tools/support-ticket-volume-forecaster.html">Ticket volume forecaster</a>: tickets, hours and agents for the next 12 months.</li>
+<li><a href="/tools/hubspot-ticket-time-report.html">Ticket time report</a>: hours by company, month and owner from a HubSpot export.</li>
+<li><a href="/templates/canned-responses-support-snippets.html">Canned responses</a>: including a closing reply that asks for feedback.</li>
+</ul>
+
+</main>
+<footer class="site-footer noprint"><div class="wrap-x">
+<div><a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 6 17h5l-6 9h22l-6-9h5z" fill="currentColor"/><rect x="14" y="26" width="4" height="4" fill="currentColor"/></svg></span>Northpine</a><p>Small, focused apps and free tools for HubSpot service teams and agencies.</p></div>
+<div><h4>Free tools</h4><ul>
+<li><a href="/tools/retainer-hours-tracker.html">Retainer hours tracker</a></li>
+<li><a href="/tools/hubspot-ticket-time-report.html">Ticket time report</a></li>
+<li><a href="/tools/support-sla-calculator.html">SLA calculator</a></li>
+<li><a href="/tools/hubspot-service-hub-cost-calculator.html">Service Hub cost calculator</a></li></ul></div>
+<div><h4>Resources</h4><ul>
+<li><a href="/templates/">Templates</a></li>
+<li><a href="/guides/track-retainer-hours.html">Track retainer hours</a></li>
+<li><a href="/guides/track-time-on-hubspot-tickets.html">Time on HubSpot tickets</a></li>
+<li><a href="/tally-time/setup.html">Tally Time setup</a></li></ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="/tally-time/pricing.html">Pricing</a></li>
+<li><a href="mailto:vicedexinfo@gmail.com">Contact</a></li>
+<li><a href="/privacy.html">Privacy</a></li>
+<li><a href="/terms.html">Terms</a></li></ul></div>
+</div><span class="footer-word" aria-hidden="true">Northpine</span><div class="footer-base"><span>© 2026 Northpine Apps · New Jersey, USA</span><span>Not affiliated with or endorsed by HubSpot.</span></div></footer>
+<script>
+(function(){
+var KEY='np-nps-csat-v1',$=function(i){return document.getElementById(i)};
+var st={m:'nps',nps:[2,1,1,2,3,5,6,12,20,25,23],csat:[3,4,10,38,45],pv:{nps:['',''],csat:['','']},top:'2'};
+try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.nps&&s.nps.length===11&&s.csat&&s.csat.length===5&&s.pv)st=s}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function cls(m,v){if(m==='nps')return v<=6?'det':v>=9?'pro':'pas';var t=parseInt(st.top,10);return v>5-t?'pro':v<=2?'det':'pas'}
+function build(){
+  var m=st.m,arr=st[m],lo=m==='nps'?0:1,h='';
+  arr.forEach(function(c,i){var v=lo+i;h+='<div class="'+cls(m,v)+'"><label for="c'+i+'">'+v+'</label><input id="c'+i+'" type="number" min="0" step="1" value="'+c+'" inputmode="numeric"></div>'});
+  $('counts').innerHTML=h;$('counts').style.gridTemplateColumns=m==='csat'?'repeat(5,minmax(0,1fr))':'';
+  $('topwrap').hidden=m!=='csat';$('prev').value=st.pv[m][0];$('prevn').value=st.pv[m][1];$('prev').placeholder=m==='nps'?'e.g. 32':'e.g. 85';
+  arr.forEach(function(c,i){$('c'+i).addEventListener('input',function(){var n=parseInt(this.value,10);st[m][i]=isFinite(n)&&n>0?n:0;calc()})});
+  document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-m')===m?'true':'false')});
+  calc();
+}
+function fmt(n,d){return n.toLocaleString('en-US',{maximumFractionDigits:d||0,minimumFractionDigits:d||0})}
+function sgn(n){return (n>0?'+':n<0?'−':'')+fmt(Math.abs(n))}
+function calc(){
+  save();var m=st.m,arr=st[m],n=0,lo=m==='nps'?0:1,pro=0,det=0;
+  arr.forEach(function(c,i){n+=c;var k=cls(m,lo+i);if(k==='pro')pro+=c;else if(k==='det')det+=c});
+  var pas=n-pro-det,score,moe,label,unit,pp=n?pro/n:0,pd=n?det/n:0;
+  if(m==='nps'){score=(pp-pd)*100;var v=pp+pd-Math.pow(pp-pd,2);moe=n?1.96*Math.sqrt(v/n)*100:0;label='Net Promoter Score';unit='';}
+  else{score=pp*100;moe=n?1.96*Math.sqrt(pp*(1-pp)/n)*100:0;label='CSAT';unit='%';}
+  var prev=parseFloat(st.pv[m][0]),pn=parseFloat(st.pv[m][1]),ch='<div class="tier"><span class="label">Change</span><div class="big">—</div><p>Add last period\'s score to compare</p></div>';
+  if(isFinite(prev)&&n){
+    var d=score-prev,pm=moe;
+    if(isFinite(pn)&&pn>0){var sp;if(m==='nps'){sp=null}else{var q=Math.min(Math.max(prev/100,0),1);sp=1.96*Math.sqrt(q*(1-q)/pn)*100}
+      if(m==='nps'){sp=moe*Math.sqrt(n/pn)}pm=Math.sqrt(moe*moe+sp*sp)}
+    var real=Math.abs(d)>pm;
+    ch='<div class="tier"><span class="label">Change</span><div class="big">'+sgn(d)+'</div><p>'+(real?'Bigger than the margin of error: likely a real change':'Within the margin of error (±'+fmt(pm)+'): could be noise')+'</p></div>';
+  }
+  $('cards').innerHTML=n?(
+   '<div class="tier pick"><span class="label">'+label+'</span><div class="big">'+(m==='nps'?sgn(score):fmt(score)+'%')+'</div><p>'+(m==='nps'?'Range −100 to +100':'Share of satisfied responses')+'</p></div>'+
+   '<div class="tier"><span class="label">Margin of error (95%)</span><div class="big">±'+fmt(moe)+'</div><p>Likely range '+(m==='nps'?sgn(Math.max(-100,score-moe))+' to '+sgn(Math.min(100,score+moe)):fmt(Math.max(0,score-moe))+'% to '+fmt(Math.min(100,score+moe))+'%')+'</p></div>'+
+   '<div class="tier"><span class="label">Responses</span><div class="big">'+fmt(n)+'</div><p>'+(n<30?'Small sample: treat with care':n<200?'Fair sample':'Solid sample')+'</p></div>'+ch)
+   :'<div class="tier"><span class="label">No responses yet</span><div class="big">—</div><p>Enter counts or paste scores above</p></div>';
+  var names=m==='nps'?['Detractors (0–6)','Passives (7–8)','Promoters (9–10)']:['Dissatisfied (1–2)','Neutral','Satisfied'];
+  var parts=[[det,'c-det',names[0]],[pas,'c-pas',names[1]],[pro,'c-pro',names[2]]];
+  $('split').innerHTML=parts.map(function(p){return '<span class="'+p[1]+'" style="width:'+(n?p[0]/n*100:0)+'%"></span>'}).join('');
+  $('legend').innerHTML=parts.map(function(p){return '<span><i class="'+p[1]+'"></i>'+p[2]+': '+fmt(p[0])+' ('+(n?fmt(p[0]/n*100):0)+'%)</span>'}).join('');
+}
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){st.m=b.getAttribute('data-m');$('pastemsg').textContent='';build()})});
+$('usepaste').addEventListener('click',function(){
+  var m=st.m,lo=m==='nps'?0:1,hi=m==='nps'?10:5,vals=($('paste').value.match(/-?\d+(\.\d+)?/g)||[]).map(Number),ok=0,bad=0,arr=st[m].map(function(){return 0});
+  vals.forEach(function(v){if(v%1===0&&v>=lo&&v<=hi){arr[v-lo]++;ok++}else bad++});
+  if(!ok){$('pastemsg').textContent='No valid scores found ('+lo+' to '+hi+').';return}
+  st[m]=arr;$('pastemsg').textContent='Counted '+ok+' scores'+(bad?', skipped '+bad+' that were not '+lo+' to '+hi:'')+'.';build();
+});
+['prev','prevn'].forEach(function(k,j){$(k).addEventListener('input',function(){st.pv[st.m][j]=this.value;calc()})});
+$('top').value=st.top||'2';$('top').addEventListener('change',function(){st.top=this.value;build()});
+build();
+})();
+</script>
+</body>
+</html>
