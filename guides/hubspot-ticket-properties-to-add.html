@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HubSpot Ticket Properties Every Support Team Should Add · Northpine Apps</title>
+<meta name="description" content="The 10 custom HubSpot ticket properties that make support reporting work: field types, dropdown options, internal names to copy, and how to make sure they actually get filled in.">
+<link rel="canonical" href="https://sayedun10.github.io/guides/hubspot-ticket-properties-to-add.html">
+<style>
+main{max-width:760px;margin:0 auto;padding:56px 16px}
+.wrap{overflow-x:auto}
+table{width:100%;font-size:15px;margin:12px 0}
+th,td{text-align:left;padding:9px 8px;vertical-align:top}
+.panel{margin:20px 0}
+.panel p{margin:6px 0}
+.prop{margin:18px 0;padding:16px 18px!important}
+.prop h3{margin:0 0 4px;font-size:19px}
+.prop .spec{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 12px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--faint);margin:0 0 8px}
+.prop .spec b{color:var(--ink);font-weight:500;text-transform:none;letter-spacing:0}
+.prop p{margin:6px 0}
+.tpl{padding:16px!important;margin:16px 0}
+.tpl pre{white-space:pre-wrap;word-wrap:break-word;font:14px/1.6 var(--mono);color:var(--ink);margin:0}
+.copy{margin-bottom:12px}
+.small{font-size:14px}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&amp;family=Instrument+Sans:wght@400..700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site-header noprint"><div class="wrap-x">
+<a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 6 17h5l-6 9h22l-6-9h5z" fill="currentColor"/><rect x="14" y="26" width="4" height="4" fill="currentColor"/></svg></span>Northpine</a>
+<nav class="nav" aria-label="Main"><a href="/tools/">Tools</a><a href="/templates/">Templates</a><a href="/guides/">Guides</a><a href="/tally-time/pricing.html">Tally Time</a></nav>
+<details class="menu"><summary aria-label="Menu">Menu</summary><div class="menu-panel"><a href="/tools/">Tools</a><a href="/templates/">Templates</a><a href="/guides/">Guides</a><a href="/tally-time/pricing.html">Tally Time</a></div></details>
+<a class="btn btn-sm header-cta" href="/tally-time/setup.html#install">Install Tally Time</a>
+</div></header>
+<main>
+<section class="masthead"><div class="meta"><div>Guide<span>G—05</span></div><div>For<span>HubSpot support teams</span></div><div>Format<span>Checklist + setup</span></div><div>Updated<span>December 2026</span></div></div>
+<h1>HubSpot ticket properties every support team should add</h1>
+<p>HubSpot's default ticket properties tell you a ticket exists, who owns it and whether it's open. They don't tell you why it happened, how long it took or whether you can bill for it. These ten custom properties fill that gap, and they're what turn the ticket board into reports you can act on.</p>
+</section>
+
+<div class="panel">
+<p><strong>The short version:</strong> add time spent, billable, request type, product area, root cause and closing reason first. Add waiting on, escalated, reopened and retainer scope when you need them. Use dropdowns, not free text, and make the important ones required when a ticket closes.</p>
+</div>
+
+<h2>What HubSpot gives you already</h2>
+<p>Before adding anything, check the defaults so you don't duplicate them. Every portal has ticket properties such as <strong>Ticket name</strong>, <strong>Pipeline</strong>, <strong>Ticket status</strong>, <strong>Priority</strong>, <strong>Ticket owner</strong>, <strong>Source</strong>, <strong>Category</strong>, <strong>Create date</strong> and <strong>Close date</strong>, plus calculated ones such as <strong>Time to close</strong>. Edit the options on Category and Priority to fit your team rather than creating new copies.</p>
+
+<h2>The ten properties to add</h2>
+<div class="prop panel"><h3>Time spent (hours)</h3><p class="spec"><span>Type <b>Number</b></span><span>Internal name <b>time_spent_hours</b></span></p><p class="small"><strong>Options:</strong> Decimal, e.g. 0.25 = 15 minutes</p><p>HubSpot&#x27;s time to close measures how long a ticket was open, not how long anyone worked on it. Working time is what you staff on, and for agencies it&#x27;s what you bill. Without it you can&#x27;t tell which clients, categories or ticket types eat the team&#x27;s week.</p></div>
+<div class="prop panel"><h3>Billable?</h3><p class="spec"><span>Type <b>Dropdown</b></span><span>Internal name <b>billable</b></span></p><p class="small"><strong>Options:</strong> Yes; No</p><p>For agencies and anyone who charges for support. Lets you exclude warranty fixes and your own mistakes from the invoice with one filter.</p></div>
+<div class="prop panel"><h3>Request type</h3><p class="spec"><span>Type <b>Dropdown</b></span><span>Internal name <b>request_type</b></span></p><p class="small"><strong>Options:</strong> Bug; How-to question; Change request; Access or login; Billing; Feature request</p><p>HubSpot has a default Category property you can edit instead. Either way, keep it to six or fewer options so people pick consistently, and add &quot;Other&quot; only if you review it monthly.</p></div>
+<div class="prop panel"><h3>Product area</h3><p class="spec"><span>Type <b>Dropdown</b></span><span>Internal name <b>product_area</b></span></p><p class="small"><strong>Options:</strong> Your main product areas or services</p><p>Request type says what kind of problem it is; product area says where. Together they show which part of the product drives tickets, which is the first thing to fix if you want fewer of them.</p></div>
+<div class="prop panel"><h3>Root cause</h3><p class="spec"><span>Type <b>Dropdown</b></span><span>Internal name <b>root_cause</b></span></p><p class="small"><strong>Options:</strong> Product bug; Missing documentation; User error; Third-party issue; Configuration; Unknown</p><p>Filled in at close. This is the property that turns support data into product decisions. If &quot;Missing documentation&quot; is your top cause, a few help articles will shrink your queue.</p></div>
+<div class="prop panel"><h3>Closing reason</h3><p class="spec"><span>Type <b>Dropdown</b></span><span>Internal name <b>closing_reason</b></span></p><p class="small"><strong>Options:</strong> Fixed; Answered question; Duplicate; Won&#x27;t fix; No reply from customer</p><p>Keeps your pipeline to a single closed stage, and separates &quot;solved&quot; from &quot;closed because nobody answered&quot;. Your resolution numbers look very different once you split them.</p></div>
+<div class="prop panel"><h3>Waiting on</h3><p class="spec"><span>Type <b>Dropdown</b></span><span>Internal name <b>waiting_on</b></span></p><p class="small"><strong>Options:</strong> Customer; Us; Another team; Third party</p><p>Tells you whose move it is without opening the ticket. It also lets you pause SLA clocks fairly while you wait on the customer.</p></div>
+<div class="prop panel"><h3>Escalated?</h3><p class="spec"><span>Type <b>Dropdown</b></span><span>Internal name <b>escalated</b></span></p><p class="small"><strong>Options:</strong> No; Tier 2; Engineering; Management</p><p>Track how often and how far tickets get passed up. A rising escalation rate is an early sign of a training gap or a product problem.</p></div>
+<div class="prop panel"><h3>Reopened?</h3><p class="spec"><span>Type <b>Single checkbox</b></span><span>Internal name <b>reopened</b></span></p><p class="small"><strong>Options:</strong> Checked or not</p><p>Set it when a closed ticket comes back. A high reopen rate means tickets are being closed too early, which hurts satisfaction more than slow replies do.</p></div>
+<div class="prop panel"><h3>In retainer scope?</h3><p class="spec"><span>Type <b>Dropdown</b></span><span>Internal name <b>in_retainer_scope</b></span></p><p class="small"><strong>Options:</strong> Yes; No; Needs quote</p><p>Agencies only. Mark out-of-scope requests as they come in, so they&#x27;re quoted before the work, not argued about on the invoice.</p></div>
+
+<h2>Copy the full list</h2>
+<p>Paste this into your team's handbook or a setup ticket, then create each property in HubSpot.</p>
+<div class="tpl"><button class="copy" type="button">Copy list</button><pre>Ticket properties to add (Settings &gt; Data Management &gt; Properties &gt; Ticket properties)
+- Time spent (hours) (time_spent_hours): Number. Options: Decimal, e.g. 0.25 = 15 minutes.
+- Billable? (billable): Dropdown. Options: Yes; No.
+- Request type (request_type): Dropdown. Options: Bug; How-to question; Change request; Access or login; Billing; Feature request.
+- Product area (product_area): Dropdown. Options: Your main product areas or services.
+- Root cause (root_cause): Dropdown. Options: Product bug; Missing documentation; User error; Third-party issue; Configuration; Unknown.
+- Closing reason (closing_reason): Dropdown. Options: Fixed; Answered question; Duplicate; Won&#x27;t fix; No reply from customer.
+- Waiting on (waiting_on): Dropdown. Options: Customer; Us; Another team; Third party.
+- Escalated? (escalated): Dropdown. Options: No; Tier 2; Engineering; Management.
+- Reopened? (reopened): Single checkbox. Options: Checked or not.
+- In retainer scope? (in_retainer_scope): Dropdown. Options: Yes; No; Needs quote.</pre></div>
+
+<h2>How to create a ticket property</h2>
+<ol>
+<li>Click the <strong>settings</strong> icon in the top bar, then go to <strong>Data Management &gt; Properties</strong>.</li>
+<li>Choose <strong>Ticket properties</strong> from the object dropdown and click <strong>Create property</strong>.</li>
+<li>Pick a group (create one called "Support reporting" to keep them together), type the label, and check the internal name. It's set from the label and can't be changed later.</li>
+<li>Choose the field type, add the dropdown options, and save.</li>
+<li>Add the new properties to the ticket record sidebar so agents see them, and to your ticket board's cards if you use the board view.</li>
+</ol>
+<p class="small">Menu names change from time to time. If a step looks different, search HubSpot's help for "create and edit properties". Our <a href="/templates/hubspot-ticket-pipeline-templates.html">ticket pipeline templates</a> show where several of these fit in each stage.</p>
+
+<h2>Make sure they get filled in</h2>
+<p>A property nobody fills in is worse than none, because the report looks complete when it isn't.</p>
+<ul>
+<li><strong>Require them at close.</strong> In the ticket pipeline settings, HubSpot can require properties before a ticket moves to a stage. Require closing reason, root cause and time spent on the closed stage. Depending on your plan this may be called conditional stage properties.</li>
+<li><strong>Default what you can.</strong> Set "Billable?" to Yes by default with a workflow, so agents only change the exceptions. Workflows need a paid Service Hub plan.</li>
+<li><strong>Keep options short.</strong> Six options get picked consistently. Fifteen get "Other".</li>
+<li><strong>Review monthly.</strong> Look at the "Other" and blank values once a month and adjust the options.</li>
+<li><strong>Automate time spent.</strong> It's the one property people fill in from memory, and memory runs low. Track it automatically instead.</li>
+</ul>
+
+<section class="panel cta">
+<h2>Fill "time spent" without asking anyone to remember</h2>
+<p><strong>Tally Time</strong> tracks working time while your team works a HubSpot ticket, asks them to confirm each session in one click, and writes the total to the ticket. It also rolls hours up to the company for retainer clients. <a href="/tally-time/setup.html#install">Install it free during the beta</a>.</p>
+</section>
+
+<h2>Reports these properties unlock</h2>
+<div class="wrap"><table>
+<thead><tr><th>Report</th><th>Properties used</th><th>What it tells you</th></tr></thead>
+<tbody>
+<tr><td>Hours by client per month</td><td>Time spent, Billable?, Associated company</td><td>What to invoice and which retainers are at risk</td></tr>
+<tr><td>Tickets by root cause</td><td>Root cause, Product area</td><td>What to fix or document to cut volume</td></tr>
+<tr><td>Average handle time by request type</td><td>Time spent, Request type</td><td>Which requests need a process, a snippet or a price</td></tr>
+<tr><td>Escalation and reopen rate</td><td>Escalated?, Reopened?, Ticket owner</td><td>Where training or product fixes are needed</td></tr>
+<tr><td>Real resolution rate</td><td>Closing reason</td><td>Solved versus closed for no reply</td></tr>
+</tbody></table></div>
+<p>For the hours report from an export, drop the CSV into our free <a href="/tools/hubspot-ticket-time-report.html">ticket time report</a>. To plan staffing from handle time, use the <a href="/tools/support-ticket-volume-forecaster.html">ticket volume forecaster</a>.</p>
+
+<h2>Common questions</h2>
+<h3>How many custom ticket properties should we have?</h3>
+<p>As few as you'll actually report on. Ten is plenty for most teams. Every extra field is another thing to fill in on every ticket.</p>
+<h3>Dropdown or free text?</h3>
+<p>Dropdown for anything you want to count or filter. Free text can't be reported on reliably. Keep notes in the ticket's activity instead.</p>
+<h3>Should these be on the ticket or the company?</h3>
+<p>On the ticket when it describes the request (type, cause, time). On the company when it describes the customer (plan, retainer hours, renewal date). Reports can join the two through the association.</p>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.onclick=function(){var t=b.nextElementSibling.innerText;var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy list';},1500);};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){});}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done();}catch(e){}a.remove();}};});
+</script>
+</main>
+<footer class="site-footer noprint"><div class="wrap-x">
+<div><a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 6 17h5l-6 9h22l-6-9h5z" fill="currentColor"/><rect x="14" y="26" width="4" height="4" fill="currentColor"/></svg></span>Northpine</a><p>Small, focused apps and free tools for HubSpot service teams and agencies.</p></div>
+<div><h4>Free tools</h4><ul>
+<li><a href="/tools/retainer-hours-tracker.html">Retainer hours tracker</a></li>
+<li><a href="/tools/hubspot-ticket-time-report.html">Ticket time report</a></li>
+<li><a href="/tools/support-sla-calculator.html">SLA calculator</a></li>
+<li><a href="/tools/hubspot-service-hub-cost-calculator.html">Service Hub cost calculator</a></li></ul></div>
+<div><h4>Resources</h4><ul>
+<li><a href="/templates/">Templates</a></li>
+<li><a href="/guides/track-retainer-hours.html">Track retainer hours</a></li>
+<li><a href="/guides/track-time-on-hubspot-tickets.html">Time on HubSpot tickets</a></li>
+<li><a href="/tally-time/setup.html">Tally Time setup</a></li></ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="/tally-time/pricing.html">Pricing</a></li>
+<li><a href="mailto:vicedexinfo@gmail.com">Contact</a></li>
+<li><a href="/privacy.html">Privacy</a></li>
+<li><a href="/terms.html">Terms</a></li></ul></div>
+</div><span class="footer-word" aria-hidden="true">Northpine</span><div class="footer-base"><span>© 2026 Northpine Apps · New Jersey, USA</span><span>Not affiliated with or endorsed by HubSpot.</span></div></footer>
+
+</body>
+</html>
