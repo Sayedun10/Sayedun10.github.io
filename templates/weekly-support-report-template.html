@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekly Support Report Template (Free Generator) · Northpine Apps</title>
+<meta name="description" content="Free weekly support report template for HubSpot teams: enter this week and last week, get a ready-to-send report with changes, top issues and hours by client. Copy for email or Slack.">
+<link rel="canonical" href="https://sayedun10.github.io/templates/weekly-support-report-template.html">
+<style>
+main{max-width:1000px;margin:0 auto;padding:56px 16px}
+.panel{margin:24px 0}.panel p{margin:6px 0}
+.small{font-size:14px}
+.wrap{overflow-x:auto}
+table{width:100%;font-size:15px;margin:12px 0}
+th,td{text-align:left;padding:8px;vertical-align:middle}
+.grid{width:100%;border-collapse:collapse}
+.grid th{font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.grid td:first-child{font-weight:600;font-size:15px}
+.grid input{width:100%;min-width:70px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.two label,.one label{display:block}
+textarea{width:100%;min-height:84px;font:14px/1.5 var(--font);padding:10px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);box-sizing:border-box}
+.one{margin-top:14px}
+.meta2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.meta2 input{width:100%}
+.out{margin:16px 0;padding:16px!important}
+.out pre{white-space:pre-wrap;word-wrap:break-word;font:14.5px/1.65 var(--mono);color:var(--ink);margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+@media (max-width:760px){.two,.meta2{grid-template-columns:1fr}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&amp;family=Instrument+Sans:wght@400..700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site-header noprint"><div class="wrap-x">
+<a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 6 17h5l-6 9h22l-6-9h5z" fill="currentColor"/><rect x="14" y="26" width="4" height="4" fill="currentColor"/></svg></span>Northpine</a>
+<nav class="nav" aria-label="Main"><a href="/tools/">Tools</a><a href="/templates/">Templates</a><a href="/guides/">Guides</a><a href="/tally-time/pricing.html">Tally Time</a></nav>
+<details class="menu"><summary aria-label="Menu">Menu</summary><div class="menu-panel"><a href="/tools/">Tools</a><a href="/templates/">Templates</a><a href="/guides/">Guides</a><a href="/tally-time/pricing.html">Tally Time</a></div></details>
+<a class="btn btn-sm header-cta" href="/tally-time/setup.html#install">Install Tally Time</a>
+</div></header>
+<main>
+<section class="masthead"><div class="meta"><div>Template<span>P—07</span></div><div>Format<span>Fill in and copy</span></div><div>Cost<span>Free</span></div><div>Updated<span>December 2026</span></div></div>
+<h1>Weekly support report template</h1>
+<p>A one-screen weekly report that support leads can send to their manager, the team or a client in five minutes. Type this week's and last week's numbers, add a few lines on what happened, and copy a finished report with the changes worked out for you. It's ready for email or Slack.</p>
+</section>
+
+<div class="panel">
+<p><strong>What makes a weekly report useful:</strong> the same eight numbers every week, the change from last week, and three short lines a reader can act on: what went well, what's at risk, and what you need. Anything longer gets skimmed.</p>
+</div>
+
+<section class="panel tool">
+<div class="meta2">
+<div><label for="team">Team or client</label><input id="team" type="text" value="Support team"></div>
+<div><label for="week">Week</label><input id="week" type="text" placeholder="e.g. Week of 4 January"></div>
+</div>
+<div class="wrap"><table class="grid">
+<thead><tr><th>Metric</th><th>This week</th><th>Last week</th></tr></thead>
+<tbody><tr><td><label for="t_in" style="all:unset">New tickets</label></td><td><input id="t_in" type="number" step="any" value="184" inputmode="decimal" aria-label="New tickets, this week"></td><td><input id="l_in" type="number" step="any" value="162" inputmode="decimal" aria-label="New tickets, last week"></td></tr><tr><td><label for="t_closed" style="all:unset">Tickets closed</label></td><td><input id="t_closed" type="number" step="any" value="176" inputmode="decimal" aria-label="Tickets closed, this week"></td><td><input id="l_closed" type="number" step="any" value="170" inputmode="decimal" aria-label="Tickets closed, last week"></td></tr><tr><td><label for="t_open" style="all:unset">Open at end of week</label></td><td><input id="t_open" type="number" step="any" value="41" inputmode="decimal" aria-label="Open at end of week, this week"></td><td><input id="l_open" type="number" step="any" value="33" inputmode="decimal" aria-label="Open at end of week, last week"></td></tr><tr><td><label for="t_frt" style="all:unset">Median first response (hours)</label></td><td><input id="t_frt" type="number" step="any" value="2.6" inputmode="decimal" aria-label="Median first response (hours), this week"></td><td><input id="l_frt" type="number" step="any" value="3.1" inputmode="decimal" aria-label="Median first response (hours), last week"></td></tr><tr><td><label for="t_res" style="all:unset">Median time to close (hours)</label></td><td><input id="t_res" type="number" step="any" value="19" inputmode="decimal" aria-label="Median time to close (hours), this week"></td><td><input id="l_res" type="number" step="any" value="22" inputmode="decimal" aria-label="Median time to close (hours), last week"></td></tr><tr><td><label for="t_sla" style="all:unset">SLA met (%)</label></td><td><input id="t_sla" type="number" step="any" value="93" inputmode="decimal" aria-label="SLA met (%), this week"></td><td><input id="l_sla" type="number" step="any" value="89" inputmode="decimal" aria-label="SLA met (%), last week"></td></tr><tr><td><label for="t_csat" style="all:unset">CSAT (%)</label></td><td><input id="t_csat" type="number" step="any" value="88" inputmode="decimal" aria-label="CSAT (%), this week"></td><td><input id="l_csat" type="number" step="any" value="86" inputmode="decimal" aria-label="CSAT (%), last week"></td></tr><tr><td><label for="t_hours" style="all:unset">Hours worked on tickets</label></td><td><input id="t_hours" type="number" step="any" value="71" inputmode="decimal" aria-label="Hours worked on tickets, this week"></td><td><input id="l_hours" type="number" step="any" value="64" inputmode="decimal" aria-label="Hours worked on tickets, last week"></td></tr></tbody></table></div>
+<div class="one"><label for="clients">Hours by client (optional, one per line: Client, hours, included hours)</label><textarea id="clients" placeholder="Acme, 12.5, 20&#10;Bluebird, 18, 15"></textarea></div>
+<div class="two">
+<div><label for="top">Top issues this week</label><textarea id="top">Login errors after Tuesday's release (23 tickets)
+Invoice download questions (14 tickets)</textarea></div>
+<div><label for="wins">Wins</label><textarea id="wins">Published 3 help articles on invoices
+SLA back above 90%</textarea></div>
+<div><label for="risks">Risks</label><textarea id="risks">Backlog up 8 tickets; one agent out next week</textarea></div>
+<div><label for="asks">Asks and next week</label><textarea id="asks">Engineering fix for the login bug by Wednesday</textarea></div>
+</div>
+</section>
+
+<h2>Your report</h2>
+<div class="out panel"><div class="actions"><button class="copy" type="button" id="copy">Copy report</button><button class="ghost" type="button" id="reset">Reset to example</button></div><pre id="report" aria-live="polite"></pre></div>
+<p class="small">Changes use arrows that read correctly for each metric: for response and close times, lower is better. Everything stays in your browser and is saved for next week.</p>
+
+<section class="panel cta">
+<h2>The "hours worked" line, filled in for you</h2>
+<p>Most HubSpot teams leave hours blank because nobody tracks them. <strong>Tally Time</strong> records the working time on every ticket and totals it by client, so this report's hours and the client hours lines come straight from HubSpot. <a href="/tally-time/setup.html#install">Install it free during the beta</a>.</p>
+</section>
+
+<h2>Where to find each number in HubSpot</h2>
+<div class="wrap"><table>
+<thead><tr><th>Metric</th><th>Where it comes from</th></tr></thead>
+<tbody>
+<tr><td>New tickets</td><td>A ticket report counting tickets by create date, filtered to last week.</td></tr>
+<tr><td>Tickets closed</td><td>The same report by close date.</td></tr>
+<tr><td>Open at end of week</td><td>Ticket board or list filtered to open status. Note it on the same day each week.</td></tr>
+<tr><td>First response time</td><td>HubSpot's ticket and conversation reports include response time on Service Hub plans. Use the median, not the average, so one slow ticket doesn't skew it.</td></tr>
+<tr><td>Time to close</td><td>The default "time to close" property, as a median for tickets closed last week.</td></tr>
+<tr><td>SLA met</td><td>HubSpot's SLA reports where your plan has them, or count tickets that met the targets from your <a href="/templates/support-sla-template.html">SLA</a>.</td></tr>
+<tr><td>CSAT</td><td>Your customer satisfaction survey responses for the week. Check the sample size with the <a href="/tools/nps-csat-score-calculator.html">NPS and CSAT calculator</a> before you call a change.</td></tr>
+<tr><td>Hours worked</td><td>A time spent property on each ticket, totalled for last week. See <a href="/guides/hubspot-ticket-properties-to-add.html">ticket properties to add</a>.</td></tr>
+</tbody></table></div>
+<p class="small">Report menus and what each plan includes change from time to time, so search HubSpot's help for the report name if a step looks different.</p>
+
+<h2>Tips for a report people read</h2>
+<ul>
+<li><strong>Send it at the same time every week,</strong> for example Monday at 10 AM, so people expect it.</li>
+<li><strong>Explain any big change in one line.</strong> "Tickets up 14% because of Tuesday's release" is more useful than the number alone.</li>
+<li><strong>Keep the asks specific,</strong> with a name and a date. "Help with the backlog" gets nothing; "Engineering fix by Wednesday" gets a reply.</li>
+<li><strong>For agency clients,</strong> send a client's own version with its hours line, and use the longer <a href="/templates/client-hours-report-email.html">client hours report email</a> at month end.</li>
+</ul>
+
+<h2>Common questions</h2>
+<h3>What should a weekly support report include?</h3>
+<p>Volume in and out, the open backlog, response and resolution times, SLA and satisfaction, hours worked, then the top issues, wins, risks and asks. That's everything on this template.</p>
+<h3>Median or average for response times?</h3>
+<p>Median. A few tickets that waited over a weekend can double the average while most customers had a fast reply.</p>
+<h3>Can HubSpot send this report automatically?</h3>
+<p>You can build a dashboard with these reports and schedule it to be emailed on paid plans. The written lines on issues, wins and risks still need a person, which is why this template adds them.</p>
+
+<script>
+(function(){
+var KEY='np-weekly-report-v1',$=function(i){return document.getElementById(i)};
+var M=[['in','New tickets',0],['closed','Tickets closed',0],['open','Open at end of week',-1],['frt','Median first response',-1,'h'],['res','Median time to close',-1,'h'],['sla','SLA met',1,'%'],['csat','CSAT',1,'%'],['hours','Hours worked on tickets',0,'h']];
+var ids=['team','week','clients','top','wins','risks','asks'];M.forEach(function(m){ids.push('t_'+m[0],'l_'+m[0])});
+var defs={};ids.forEach(function(k){defs[k]=$(k).value});
+try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)ids.forEach(function(k){if(s[k]!=null)$(k).value=s[k]})}catch(e){}
+function num(k){var v=$(k).value.trim();if(v==='')return null;var n=parseFloat(v);return isFinite(n)?n:null}
+function f(n){return (Math.round(n*10)/10).toLocaleString('en-US')}
+function lines(k){return $(k).value.split(/\n/).map(function(x){return x.trim()}).filter(Boolean)}
+function build(){
+  var st={};ids.forEach(function(k){st[k]=$(k).value});try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+  var out=[],t=$('team').value.trim()||'Support',w=$('week').value.trim();
+  out.push(t+' · weekly support report'+(w?' · '+w:''));out.push('');
+  M.forEach(function(m){var a=num('t_'+m[0]),b=num('l_'+m[0]);if(a===null)return;var u=m[3]||'',val=f(a)+(u==='%'?'%':u?' '+u:''),ch='';
+    if(b!==null){var d=a-b;if(Math.abs(d)<1e-9)ch=' (no change)';else{var good=m[2]===0?null:(d>0)===(m[2]>0);
+      var mag=u==='%'?f(Math.abs(d))+' pts':(b!==0?Math.round(Math.abs(d)/Math.abs(b)*100)+'%':f(Math.abs(d)));
+      ch=' ('+(d>0?'▲ ':'▼ ')+mag+' vs last week'+(good===null?'':good?', better':', worse')+')';}}
+    out.push('• '+m[1]+': '+val+ch);});
+  var cl=lines('clients');if(cl.length){out.push('');out.push('Hours by client');cl.forEach(function(l){var p=l.split(',').map(function(x){return x.trim()});var h=parseFloat(p[1]),inc=parseFloat(p[2]);
+    if(p[0]&&isFinite(h)){var s='• '+p[0]+': '+f(h)+' h';if(isFinite(inc)&&inc>0){var pc=Math.round(h/inc*100);s+=' of '+f(inc)+' ('+pc+'%'+(pc>=100?', over':pc>=80?', near limit':'')+')'}out.push(s)}else out.push('• '+l)})}
+  [['top','Top issues'],['wins','Wins'],['risks','Risks'],['asks','Asks and next week']].forEach(function(x){var L=lines(x[0]);if(L.length){out.push('');out.push(x[1]);L.forEach(function(l){out.push('• '+l)})}});
+  $('report').textContent=out.join('\n');
+}
+ids.forEach(function(k){$(k).addEventListener('input',build)});
+$('reset').addEventListener('click',function(){ids.forEach(function(k){$(k).value=defs[k]});build()});
+$('copy').addEventListener('click',function(){var t=$('report').textContent,b=$('copy'),done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy report'},1500)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){})}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}});
+build();
+})();
+</script>
+</body>
+</html>
